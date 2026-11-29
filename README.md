@@ -1,0 +1,49 @@
+# FUBAY Web
+
+Harita Mühendisliği & İnşaat kurumsal sitesi — React + TypeScript + Vite, Tailwind CSS v4, Framer Motion, Lenis, Lucide.
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # dist/
+```
+
+## Sayfalar
+| Yol | İçerik |
+| --- | --- |
+| `/` | Kurumsal giriş + Rakamlarla FUBAY → "Faaliyet Alanlarımızı Keşfet" → tam ekran sektör seçimi (hover'da genişleyen paneller) → İletişim |
+| `/harita` | Hero → Topografik iş akışı (scroll ile çizilen konturlar) → LiDAR tarama reveal → Hizmetler → 3D nokta bulutu + sayaçlar |
+| `/insaat` | Hero (scroll ile akan yol şeridi) → Güzergah + parallax aşama kartları → Yatay proje şeridi |
+
+Navbar'daki switcher iki sektör arasında geçiş yapar; "Teklif Al" butonu bulunduğunuz sayfadaki `#iletisim` bölümüne kaydırır.
+
+## Sektör temaları
+`.theme-harita` (lacivert zemin + cyan) ve `.theme-insaat` (asfalt antrasit + #F97316) sınıfları `src/styles/index.css` içinde; `ink`, `line`, `mute` ve `accent` renklerini ezer. Bileşenlerde sabit renk yerine `text-accent`, `bg-ink` vb. kullanın — sayfa hangi temadaysa otomatik uyum sağlar.
+
+## Yayınlama
+Site, Cloudflare **Worker** (statik varlıklar) olarak `fubay-harita-web` adıyla yayında:
+https://fubay-harita-web.mehmeteker0646.workers.dev
+
+```powershell
+npm run build
+npx.cmd wrangler deploy
+```
+
+- Ayarlar `wrangler.jsonc` içinde. `not_found_handling: "single-page-application"` sayesinde `/harita`, `/insaat` doğrudan açıldığında `index.html` döner.
+- `public/_redirects` **bilerek yok**: Workers'ta `/* /index.html 200` kuralı "sonsuz döngü" hatasıyla yayını engeller.
+- Önceki sürüme dönmek için: `npx.cmd wrangler rollback`
+- Özel alan adı bağlamak için: Cloudflare Dashboard → Workers & Pages → fubay-harita-web → Settings → Domains & Routes (alan adının DNS'i Cloudflare'de olmalı).
+
+## İçerik ve görseller
+- **Tüm metinler ve rakamlar:** `src/data/content.ts` (rakamlar örnek değerdir — güncelleyin).
+- **Görseller:** Kodda `GÖRSEL:` yorumu olan her yer bir `MediaPlaceholder`'dır. Gerçek dosyayı `public/images/...` altına koyup bileşene `src="/images/..."` (veya video için `video="/videos/..."`) vermeniz yeterli; oran ve karartma overlay'i hazır.
+  ```bash
+  grep -rn "GÖRSEL" src
+  ```
+- **İletişim formu:** `src/components/shared/ContactSection.tsx` içindeki `onSubmit` şimdilik sadece başarı ekranı gösterir — form servisinizi oraya bağlayın.
+- **Şirket bilgileri:** `company` nesnesi (`content.ts`). Ofis koordinatı Çekmeköy için yaklaşıktır; tam konumla güncelleyin (yol tarifi butonu adresi kullanır).
+
+## Animasyon notları
+- Scroll animasyonları Framer Motion `useScroll` / `useTransform` ile; Lenis native scroll'u yumuşattığı için ikisi doğrudan uyumlu.
+- `prefers-reduced-motion` açık olan kullanıcılarda Lenis devre dışı, CSS döngü animasyonları durur.
+- Sabitlenmiş (sticky) bölümler için `body` üzerinde `overflow-x: clip` kullanılır — `hidden` yapmayın, sticky'yi bozar.

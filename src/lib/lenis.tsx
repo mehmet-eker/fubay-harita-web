@@ -1,0 +1,49 @@
+import Lenis from 'lenis'
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+
+const LenisContext = createContext<Lenis | null>(null)
+
+export function LenisProvider({ children }: { children: ReactNode }) {
+  const [lenis, setLenis] = useState<Lenis | null>(null)
+
+  useEffect(() => {
+    // Hareket azaltma tercihi olan kullanıcılarda native scroll kullan
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const instance = new Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4) })
+    setLenis(instance)
+
+    let raf = 0
+    const loop = (time: number) => {
+      instance.raf(time)
+      raf = requestAnimationFrame(loop)
+    }
+    raf = requestAnimationFrame(loop)
+
+    return () => {
+      cancelAnimationFrame(raf)
+      instance.destroy()
+      setLenis(null)
+    }
+  }, [])
+
+  return <LenisContext.Provider value={lenis}>{children}</LenisContext.Provider>
+}
+
+export const useLenis = () => useContext(LenisContext)
+
+/** Lenis varsa onunla, yoksa native olarak hedefe kaydırır. */
+export function useScrollTo() {
+  const lenis = useLenis()
+  return (target: string | number, immediate = false) => {
+    if (lenis) {
+      lenis.scrollTo(target, { immediate, offset: typeof target === 'string' ? -72 : 0, force: true })
+      return
+    }
+    if (typeof target === 'number') {
+      window.scrollTo({ top: target, behavior: immediate ? 'auto' : 'smooth' })
+    } else {
+      document.querySelector(target)?.scrollIntoView({ behavior: immediate ? 'auto' : 'smooth' })
+    }
+  }
+}

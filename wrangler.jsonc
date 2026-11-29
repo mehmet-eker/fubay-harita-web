@@ -1,0 +1,12 @@
+{
+  // Cloudflare Worker (statik varlıklar) — mevcut "fubay-harita-web" Worker'ına yayınlanır
+  // Yayın: npm run build && npx.cmd wrangler deploy
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "fubay-harita-web",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./dist",
+    // /harita, /insaat gibi React Router yolları doğrudan açıldığında index.html döner
+    "not_found_handling": "single-page-application"
+  }
+}
