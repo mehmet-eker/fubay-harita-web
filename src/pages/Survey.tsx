@@ -6,10 +6,8 @@ import OrthoSection from '../components/survey/OrthoSection'
 import TerrainModel from '../components/survey/TerrainModel'
 import LidarProjects from '../components/survey/LidarProjects'
 import PointCloudSection from '../components/survey/PointCloudSection'
-import ScanReveal from '../components/survey/ScanReveal'
 import ServicesGrid from '../components/survey/ServicesGrid'
 import SurveyHero from '../components/survey/SurveyHero'
-import TopoProcess from '../components/survey/TopoProcess'
 
 export default function Survey() {
   return (
@@ -20,8 +18,6 @@ export default function Survey() {
         <PointCloudSection />
         <OrthoSection />
         <TerrainModel />
-        <ScanReveal />
-        <TopoProcess />
         <ServicesGrid />
         <LidarProjects />
         <AboutStats />

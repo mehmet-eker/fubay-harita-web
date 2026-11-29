@@ -1,6 +1,5 @@
 import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion'
 import { useMemo, useRef } from 'react'
-import { orthoSpecs, orthoUses } from '../../data/content'
 
 const COLS = 8
 const ROWS = 5
@@ -90,28 +89,13 @@ export default function OrthoSection() {
               Ortofoto harita
             </p>
             <h2 className="display-lg mt-5 !text-[clamp(2.2rem,3.5vw,4rem)]">
-              Gökyüzünden
+              Ortofoto
               <br />
-              <span className="text-accent">ölçekli</span> görüntü.
+              <span className="text-accent">harita.</span>
             </h2>
             <p className="mt-6 max-w-md leading-relaxed text-mute">
-              RTK'lı İHA'larımızla bindirmeli uçuşlar yapıyor, yüzlerce fotoğrafı tek bir georeferanslı, ölçülebilir ortofoto mozaiğe dönüştürüyoruz.
+              RTK'lı İHA ile ölçekli, ölçülebilir hava görüntüsü.
             </p>
-            <dl className="mt-8 grid grid-cols-2 gap-px border border-line bg-line">
-              {orthoSpecs.map((s) => (
-                <div key={s.k} className="bg-ink px-4 py-3">
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-mute">{s.k}</dt>
-                  <dd className="mt-1 text-sm font-semibold">{s.v}</dd>
-                </div>
-              ))}
-            </dl>
-            <ul className="mt-6 flex flex-wrap gap-2">
-              {orthoUses.map((u) => (
-                <li key={u} className="rounded-full border border-line-strong px-3 py-1.5 text-xs text-bone/80">
-                  {u}
-                </li>
-              ))}
-            </ul>
           </div>
 
           <div className="lg:col-span-8">

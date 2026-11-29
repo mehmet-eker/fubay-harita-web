@@ -12,7 +12,7 @@ npm run build    # dist/
 | Yol | İçerik |
 | --- | --- |
 | `/` | Kurumsal giriş + Rakamlarla FUBAY → "Faaliyet Alanlarımızı Keşfet" → tam ekran sektör seçimi (hover'da genişleyen paneller) → İletişim |
-| `/harita` | Hero → Topografik iş akışı (scroll ile çizilen konturlar) → LiDAR tarama reveal → Hizmetler → 3D nokta bulutu + sayaçlar |
+| `/harita` | Hero → 3D nokta bulutu → Ortofoto (uçuş rotasıyla açılan harita) → 3D arazi modeli (DTM/DSM/Kontur) → Hizmetler → Projeler |
 | `/insaat` | Hero (scroll ile akan yol şeridi) → Güzergah + parallax aşama kartları → Yatay proje şeridi |
 
 Navbar'daki switcher iki sektör arasında geçiş yapar; "Teklif Al" butonu bulunduğunuz sayfadaki `#iletisim` bölümüne kaydırır.
@@ -22,7 +22,7 @@ Navbar'daki switcher iki sektör arasında geçiş yapar; "Teklif Al" butonu bul
 
 ## Açık / koyu mod
 Navbar'daki ay/güneş düğmesi. Varsayılan koyu; seçim `localStorage` (`fubay-theme`) içinde saklanır ve `index.html`'deki küçük betikle sayfa çizilmeden uygulanır.
-Açık mod renkleri `src/styles/index.css` içinde `:root[data-theme='light']` ve sektör temalarının açık karşılıklarında. Fotoğraf/medya gibi davranan alanlara `force-dark` sınıfı verilir (sektör seçim panelleri, görsel yer tutucular, 3D görüntüleyiciler) — açık modda da koyu kalırlar.
+Açık mod renkleri `src/styles/index.css` içinde `:root[data-theme='light']` ve sektör temalarının açık karşılıklarında. Sektör seçim ekranı, görsel yer tutucular ve 3D görüntüleyiciler (nokta bulutu, arazi modeli) de açık moda uyar. Bir alanı her iki modda koyu tutmak gerekirse `force-dark` sınıfı hâlâ kullanılabilir.
 
 ## Yayınlama
 Site, Cloudflare **Worker** (statik varlıklar) olarak `fubay-harita-web` adıyla yayında:

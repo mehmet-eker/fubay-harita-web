@@ -20,19 +20,17 @@ export default function PointCloudSection() {
             viewport={{ once: true, margin: '-15%' }}
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
           >
-            Milyonlarca
+            3D nokta
             <br />
-            nokta, tek
-            <br />
-            <span className="text-accent">gerçeklik.</span>
+            <span className="text-accent">bulutu.</span>
           </motion.h2>
           <p className="mt-8 max-w-md leading-relaxed text-mute">
-            Her nokta bir lazer ölçümü. Sınıflandırılmış nokta bulutundan kesit, profil, hacim ve mesafe analizleri çıkarıyor; arazi modelini doğrudan inşaat ekibimizin makine kontrol sistemlerine aktarıyoruz. Fareyle eğip inceleyin.
+            Her nokta bir lazer ölçümü. Fareyle eğip inceleyin.
           </p>
         </div>
 
         <div className="relative md:col-span-7">
-          <div className="force-dark theme-harita relative aspect-square w-full border border-line bg-ink sm:aspect-[4/3]">
+          <div className="relative aspect-square w-full border border-line bg-ink sm:aspect-[4/3]">
             <div className="absolute inset-0 bg-grid opacity-50" />
             <PointCloud className="relative cursor-crosshair" count={12000} />
             <span className="absolute left-4 top-4 font-mono text-[10px] uppercase tracking-[0.16em] text-mute">LAS 1.4 · ~12K nokta önizleme</span>

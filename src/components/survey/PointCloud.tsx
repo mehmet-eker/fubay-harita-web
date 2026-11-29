@@ -64,7 +64,7 @@ export default function PointCloud({ className = '', count = 9000, zoom = 0.62, 
     const draw = () => {
       ctx.clearRect(0, 0, w, h)
       // açık zeminde (açık mod, force-dark dışı) süpürme rengi koyu olmalı
-      const light = document.documentElement.dataset.theme === 'light' && !canvas.closest('.force-dark')
+      const light = document.documentElement.dataset.theme === 'light'
       const hitColor = light ? 'rgba(8,51,68,0.9)' : 'rgba(236,254,255,0.95)'
       const s = Math.min(w, h) * zoom
       const cos = Math.cos(angle)

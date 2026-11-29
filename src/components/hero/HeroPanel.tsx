@@ -48,7 +48,7 @@ export default function HeroPanel({ sector, title, grow, dimmed, focused, align,
       </motion.div>
 
       {/* Pasif taraf karartması */}
-      <motion.div className="pointer-events-none absolute inset-0 bg-black" animate={{ opacity: dimmed ? 0.6 : 0 }} transition={{ duration: 0.6 }} />
+      <motion.div className="pointer-events-none absolute inset-0 bg-ink" animate={{ opacity: dimmed ? 0.55 : 0 }} transition={{ duration: 0.6 }} />
 
       {/* Aktif tarafın kenar vurgusu */}
       <motion.div
@@ -102,7 +102,7 @@ export default function HeroPanel({ sector, title, grow, dimmed, focused, align,
           </ul>
 
           <span
-            className={`mt-9 inline-flex items-center gap-3 self-start bg-accent px-5 py-3.5 text-sm font-bold text-black transition-[gap,box-shadow] duration-300 ${
+            className={`mt-9 inline-flex items-center gap-3 self-start bg-accent px-5 py-3.5 text-sm font-bold text-ink transition-[gap,box-shadow] duration-300 ${
               right ? 'md:self-end' : ''
             } ${focused ? 'gap-5 glow-accent' : ''}`}
           >

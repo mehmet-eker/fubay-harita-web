@@ -17,10 +17,11 @@ type Props = {
   hideLabel?: boolean
 }
 
+// Tema renklerini (ink) kullanır: koyu modda koyu, açık modda açık yer tutucu
 const tones = {
-  cool: 'from-[#16202a] via-[#0f151c] to-[#0b0d10]',
-  warm: 'from-[#2a1a10] via-[#17120e] to-[#0b0d10]',
-  neutral: 'from-[#1b1e23] via-[#121418] to-[#0b0d10]',
+  cool: 'from-ink-3 via-ink-2 to-ink',
+  warm: 'from-ink-3 via-ink-2 to-ink',
+  neutral: 'from-ink-3 via-ink-2 to-ink',
 }
 
 /**
@@ -40,7 +41,7 @@ export default function MediaPlaceholder({
 }: Props) {
   return (
     <div
-      className={`force-dark relative isolate overflow-hidden bg-ink-2 ${className}`}
+      className={`relative isolate overflow-hidden bg-ink-2 ${className}`}
       style={{ aspectRatio: ratio, ...style }}
     >
       {/* === GERÇEK GÖRSEL / VİDEO BURAYA ===

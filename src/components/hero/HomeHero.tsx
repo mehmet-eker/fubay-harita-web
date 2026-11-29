@@ -30,7 +30,7 @@ export default function HomeHero() {
       {/* Arka plan: solda harita (cyan topo), sağda inşaat (şerit dokusu) — iki sektöre ince bir gönderme */}
       <motion.div style={{ y: bgY }} className="absolute inset-0">
         <div className="absolute inset-y-0 left-0 w-1/2 opacity-60 [mask-image:linear-gradient(to_right,black,transparent)]">
-          <TopoLines progress={draw} className="h-full w-full [&_path]:!stroke-[rgb(56_189_248/0.35)]" dense={false} />
+          <TopoLines progress={draw} className="h-full w-full [&_path]:!stroke-[rgb(56_189_248/0.35)]" dense={false} labels={false} />
         </div>
         <div className="theme-insaat absolute inset-y-0 right-0 w-1/2 bg-lanes !bg-transparent opacity-80 [mask-image:linear-gradient(to_left,black,transparent)]" />
       </motion.div>

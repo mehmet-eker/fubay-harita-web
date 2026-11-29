@@ -78,6 +78,7 @@ function TerrainCanvas({ mode, tilt }: { mode: Mode; tilt: number }) {
 
     const draw = () => {
       const st0 = state.current
+      const light = document.documentElement.dataset.theme === 'light'
       const targetMix = st0.mode === 'dsm' ? 1 : 0
       const targetContour = st0.mode === 'kontur' ? 1 : 0
       st0.mix += (targetMix - st0.mix) * 0.08
@@ -102,7 +103,13 @@ function TerrainCanvas({ mode, tilt }: { mode: Mode; tilt: number }) {
           const v = H(i, j) / 0.75
           const isObj = extra[i * N + j] * st0.mix > 0.01
           const alpha = (0.18 + Math.min(1, v) * 0.5) * wire
-          ctx.strokeStyle = isObj ? `rgba(52,211,153,${alpha + 0.15})` : `rgba(${Math.round(56 + v * 0)},${Math.round(150 + v * 60)},${Math.round(230 + v * 8)},${alpha})`
+          ctx.strokeStyle = isObj
+            ? light
+              ? `rgba(5,150,105,${alpha + 0.25})`
+              : `rgba(52,211,153,${alpha + 0.15})`
+            : light
+              ? `rgba(${Math.round(30 - v * 22)},${Math.round(64 + v * 60)},${Math.round(140 + v * 20)},${alpha + 0.2})`
+              : `rgba(56,${Math.round(150 + v * 60)},${Math.round(230 + v * 8)},${alpha})`
           const p = pts[i * N + j]
           ctx.beginPath()
           if (i < N - 1) {
@@ -132,7 +139,13 @@ function TerrainCanvas({ mode, tilt }: { mode: Mode; tilt: number }) {
             const major = (n: number) => n % 5 === 0
             if (lvA !== Math.floor(b / step) || lvA !== Math.floor(c / step)) {
               const lv = Math.max(lvA, Math.floor(b / step), Math.floor(c / step))
-              ctx.fillStyle = major(lv) ? `rgba(34,211,238,${st0.contour})` : `rgba(235,232,226,${0.75 * st0.contour})`
+              ctx.fillStyle = major(lv)
+                ? light
+                  ? `rgba(8,145,178,${st0.contour})`
+                  : `rgba(34,211,238,${st0.contour})`
+                : light
+                  ? `rgba(17,20,24,${0.7 * st0.contour})`
+                  : `rgba(235,232,226,${0.75 * st0.contour})`
               const p = pts[i * N + j]
               ctx.fillRect(p[0] - 0.9, p[1] - 0.9, major(lv) ? 2.4 : 1.8, major(lv) ? 2.4 : 1.8)
             }
@@ -179,7 +192,7 @@ export default function TerrainModel() {
     <section ref={ref} className="relative overflow-hidden border-t border-line bg-ink-2 py-24 md:py-32">
       <div className="mx-auto grid max-w-[1600px] items-center gap-12 px-4 md:px-8 lg:grid-cols-12">
         <div className="order-2 lg:order-1 lg:col-span-7">
-          <div className="force-dark theme-harita relative aspect-[4/3] w-full border border-line bg-ink">
+          <div className="relative aspect-[4/3] w-full border border-line bg-ink">
             <div className="absolute inset-0 bg-grid opacity-40" />
             <TerrainCanvas mode={mode} tilt={tilt} />
             <span className="absolute left-4 top-4 font-mono text-[10px] uppercase tracking-[0.16em] text-mute">
@@ -206,15 +219,12 @@ export default function TerrainModel() {
             viewport={{ once: true, margin: '-15%' }}
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
           >
-            Araziyi
+            3D arazi
             <br />
-            <span className="text-accent">üç boyutta</span>
-            <br />
-            modelliyoruz.
+            <span className="text-accent">modeli.</span>
           </motion.h2>
           <p className="mt-6 max-w-md leading-relaxed text-mute">
-            Nokta bulutu ve ortofotodan sayısal arazi ve yüzey modelleri, 3D modeller, kesitler ve kazı-dolgu hacimleri üretiyoruz. Maden ve taşocağı sahalarında
-            periyodik hacim takibi de yapıyoruz.
+            Zemin, yüzey ve kontur — kesit ve hacim hesabıyla.
           </p>
 
           <div role="tablist" aria-label="Model türü" className="mt-8 inline-flex border border-line-strong p-1">
@@ -231,8 +241,9 @@ export default function TerrainModel() {
             ))}
           </div>
           <motion.div key={mode} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-5 max-w-md">
-            <p className="font-semibold">{active.name}</p>
-            <p className="mt-2 text-sm leading-relaxed text-mute">{active.text}</p>
+            <p className="text-sm text-mute">
+              <span className="font-semibold text-bone">{active.name}</span> · {active.text}
+            </p>
           </motion.div>
         </div>
       </div>

@@ -9,7 +9,8 @@ function TopoPath({ d, progress, start, highlight }: { d: string; progress: Moti
     <motion.path
       d={d}
       fill="none"
-      stroke={highlight ? '#22D3EE' : 'rgb(143 179 199 / 0.34)'}
+      stroke="currentColor"
+      className={highlight ? 'text-accent' : 'text-steel/40'}
       strokeWidth={highlight ? 1.6 : 0.9}
       style={{ pathLength, opacity }}
       vectorEffect="non-scaling-stroke"
@@ -21,7 +22,7 @@ function Label({ x, y, text, progress, at }: { x: number; y: number; text: strin
   const opacity = useTransform(progress, [at, at + 0.08], [0, 1])
   return (
     <motion.g style={{ opacity }}>
-      <circle cx={x} cy={y} r={3} fill="#22D3EE" />
+      <circle cx={x} cy={y} r={3} fill="currentColor" className="text-accent" />
       <text x={x + 10} y={y + 4} fill="currentColor" className="text-bone/70" fontSize="13" fontFamily="JetBrains Mono, monospace">
         {text}
       </text>
@@ -33,7 +34,17 @@ function Label({ x, y, text, progress, at }: { x: number; y: number; text: strin
  * Scroll ilerlemesine (0→1) bağlı olarak kendini çizen topografik harita.
  * progress: useScroll().scrollYProgress veya herhangi bir 0–1 MotionValue.
  */
-export default function TopoLines({ progress, className = '', dense = true }: { progress: MotionValue<number>; className?: string; dense?: boolean }) {
+export default function TopoLines({
+  progress,
+  className = '',
+  dense = true,
+  labels = true,
+}: {
+  progress: MotionValue<number>
+  className?: string
+  dense?: boolean
+  labels?: boolean
+}) {
   const paths = useMemo(
     () => [
       ...hill(380, 380, 330, dense ? 12 : 8, 7),
@@ -48,9 +59,13 @@ export default function TopoLines({ progress, className = '', dense = true }: { 
       {paths.map((d, i) => (
         <TopoPath key={i} d={d} progress={progress} start={(i / paths.length) * 0.5} highlight={i === 5 || i === 17} />
       ))}
+      {labels && (
+        <>
       <Label x={380} y={380} text="▲ 1.142,6 m" progress={progress} at={0.45} />
       <Label x={860} y={640} text="▲ 1.087,2 m" progress={progress} at={0.6} />
       <Label x={560} y={520} text="ΔH 55,4 m" progress={progress} at={0.75} />
+        </>
+      )}
     </svg>
   )
 }

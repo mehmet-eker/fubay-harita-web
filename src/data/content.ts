@@ -55,63 +55,11 @@ export const surveyServices: {
   icon: IconName
   title: string
   text: string
-  specs: string[]
 }[] = [
-  {
-    icon: 'ScanLine',
-    title: 'İHA LiDAR Tarama',
-    text: 'İHA üzerine entegre LiDAR sensörü ile geniş alanlarda hızlı, yoğun ve georeferanslı lazer ölçümü. Çoklu yansıma ile bitki örtüsünün altındaki zemine ulaşır.',
-    specs: ['Çoklu yansıma', 'GNSS / PPK', 'Alan & koridor uçuşu'],
-  },
-  {
-    icon: 'Boxes',
-    title: 'Nokta Bulutu İşleme & Sınıflandırma',
-    text: 'Ham lazer verisinin temizlenmesi, şerit eşleme ve zemin / bitki / yapı / iletken olarak sınıflandırılması; kesit, profil ve hacim analizleri.',
-    specs: ['LAS / LAZ', 'Zemin · bitki · yapı', 'Kesit & hacim'],
-  },
-  {
-    icon: 'Route',
-    title: 'DTM / DSM & LiDAR Halihazır Harita',
-    text: 'Sınıflandırılmış nokta bulutundan sayısal arazi ve yüzey modelleri, kontur, yol koridoru ve orman arazileri için LiDAR tabanlı halihazır harita üretimi.',
-    specs: ['DTM · DSM', 'Kontur & kot', 'Koridor halihazır'],
-  },
-  {
-    icon: 'Zap',
-    title: 'Enerji Hattı & Koridor Analizi',
-    text: 'İletken, direk gibi ince detayların nokta bulutunda yakalanması; kablonun zemin, bitki ve yapılara olan mesafelerinin ölçülmesi ve riskli noktaların tespiti.',
-    specs: ['İletken tespiti', 'Mesafe kontrolü', 'Risk raporu'],
-  },
-]
-
-/** LiDAR'ı tamamlayan diğer hizmetler */
-export const surveyExtras = ["RTK'lı İHA fotogrametri", 'Maden & taşocağı haritası', 'Halihazır harita', 'Hacim hesabı', 'Kesit & profil']
-
-/** Ortofoto bölümü (LinkedIn: "Yüksek çözünürlüklü RTK'lı İHA'lar · Ortofoto haritalar") */
-export const orthoSpecs = [
-  { k: 'Platform', v: "RTK'lı İHA" },
-  { k: 'Çözünürlük', v: 'cm düzeyinde GSD' },
-  { k: 'Konum', v: 'RTK / PPK · YKN' },
-  { k: 'Çıktı', v: 'GeoTIFF · ECW · KMZ' },
-]
-export const orthoUses = ['Halihazır harita altlığı', 'Maden & taşocağı takibi', 'İmar & proje sahası', 'İlerleme raporu']
-
-/** 3D arazi modelleme modları */
-export const terrainModes = [
-  { id: 'dtm', label: 'DTM', name: 'Sayısal Arazi Modeli', text: 'Bitki ve yapılardan arındırılmış çıplak zemin. LiDAR çoklu yansıma sayesinde ormanlık alanda bile gerçek zemin.' },
-  { id: 'dsm', label: 'DSM', name: 'Sayısal Yüzey Modeli', text: 'Ağaçlar, yapılar ve tüm yüzey nesneleriyle birlikte üst yüzey. Engel, gölge ve yükseklik analizleri için.' },
-  { id: 'kontur', label: 'Kontur', name: 'Kontur & Kesit', text: 'DTM’den üretilen eş yükselti eğrileri, boy/en kesitler ve kazı-dolgu hacim hesapları.' },
-] as const
-
-/** LinkedIn paylaşımı: "LiDAR nerede fark yaratır?" */
-export const lidarInsights = [
-  {
-    title: 'Enerji hatları',
-    text: 'İletken, kablo ve direk gibi ince detaylar nokta bulutunda net yakalanır; kablonun zemin, bitki ve yapılara mesafesi ölçülür, riskli noktalar hızla ortaya çıkar.',
-  },
-  {
-    title: 'Ormanlık alanlar',
-    text: 'Fotogrametrinin zemini göremediği yerde LiDAR, çoklu yansımayla yaprakların arasından zemine iner; kot, kontur ve kesitlerde daha tutarlı DTM üretir.',
-  },
+  { icon: 'ScanLine', title: 'LiDAR tarama', text: 'İHA ile hızlı ve yoğun lazer ölçümü.' },
+  { icon: 'Boxes', title: 'Nokta bulutu', text: 'Temizleme, sınıflandırma, kesit ve hacim.' },
+  { icon: 'Route', title: 'Halihazır harita', text: 'Yol koridoru ve orman arazilerinde LiDAR ile.' },
+  { icon: 'Zap', title: 'Enerji hattı analizi', text: 'İletken ve direk mesafe kontrolü.' },
 ]
 
 export type Stat = { value: number; label: string; prefix?: string; suffix?: string; decimals?: number }
@@ -123,6 +71,13 @@ export const surveyStats: Stat[] = [
   { value: 3, prefix: '±', suffix: ' cm', label: 'Dikey doğruluk' }, // örnek — güncelleyin
 ]
 
+/** 3D arazi modeli görünümleri */
+export const terrainModes = [
+  { id: 'dtm', label: 'DTM', name: 'Arazi modeli', text: 'çıplak zemin' },
+  { id: 'dsm', label: 'DSM', name: 'Yüzey modeli', text: 'ağaç ve yapılarla' },
+  { id: 'kontur', label: 'Kontur', name: 'Kontur', text: 'eş yükselti eğrileri' },
+] as const
+
 /** LinkedIn sayfasındaki gerçek LiDAR işleri */
 export const lidarProjects = [
   {
@@ -130,8 +85,7 @@ export const lidarProjects = [
     title: 'D-400 Karayolu LiDAR Halihazır Harita',
     metric: '~100 km',
     metricLabel: 'güzergâh',
-    text: 'Yüksek yoğunluklu nokta bulutu ve detaylı sınıflandırma ile yol koridoru boyunca mevcut durum hızlı ve ölçülebilir şekilde sayısallaştırıldı.',
-    tags: ['LiDAR', 'Halihazır', 'Yol koridoru'],
+    text: 'Yol koridoru boyunca LiDAR ile mevcut durum haritası.',
     media: 'D-400 LiDAR nokta bulutu görüntüsü (LinkedIn paylaşımındaki görseller)',
   },
   {
@@ -139,17 +93,9 @@ export const lidarProjects = [
     title: 'İHA LiDAR Uçuşu',
     metric: '16 km',
     metricLabel: 'uçuş mesafesi',
-    text: 'Geniş alanın yüksek hassasiyetli lazer verisi toplandı; nokta bulutu, DTM ve DSM çıktılarına dönüştürüldü.',
-    tags: ['İHA', 'Nokta bulutu', 'DTM / DSM'],
+    text: 'Nokta bulutu, DTM ve DSM üretimi.',
     media: 'Nevşehir LiDAR uçuş videosu',
   },
-]
-
-export const scanTags = [
-  { at: 0.22, x: '10%', y: '18%', label: 'ZEMİN', value: 'Sınıf 2 · DTM' },
-  { at: 0.4, x: '56%', y: '34%', label: 'BİTKİ', value: 'Çoklu yansıma · 3 dönüş' },
-  { at: 0.58, x: '18%', y: '56%', label: 'İLETKEN', value: 'Zemine mesafe 8,4 m' },
-  { at: 0.76, x: '60%', y: '76%', label: 'YOĞUNLUK', value: '412 nokta/m²' },
 ]
 
 export const phases = [

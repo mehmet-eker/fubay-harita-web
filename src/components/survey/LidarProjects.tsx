@@ -1,8 +1,7 @@
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
-import { company, lidarInsights, lidarProjects } from '../../data/content'
+import { company, lidarProjects } from '../../data/content'
 import MediaPlaceholder from '../ui/MediaPlaceholder'
-import SectionHeading from '../ui/SectionHeading'
 
 function ProjectCard({ p, i }: { p: (typeof lidarProjects)[number]; i: number }) {
   const ref = useRef<HTMLElement>(null)
@@ -22,7 +21,7 @@ function ProjectCard({ p, i }: { p: (typeof lidarProjects)[number]; i: number })
         <motion.div style={{ y }} className="absolute -inset-y-16 inset-x-0">
           {/* GÖRSEL: {p.media} — src="/images/harita/lidar-0X.jpg" veya video="/videos/lidar-0X.mp4" */}
           <MediaPlaceholder label={p.media} tone="cool" className="h-full w-full">
-            <div className="absolute inset-0 bg-[radial-gradient(rgb(34_211_238/.4)_1px,transparent_1.5px)] [background-size:8px_8px] [mask-image:linear-gradient(to_top,black,transparent)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(rgb(var(--color-accent-rgb)/.4)_1px,transparent_1.5px)] [background-size:8px_8px] [mask-image:linear-gradient(to_top,black,transparent)]" />
           </MediaPlaceholder>
         </motion.div>
         <span className="absolute left-4 top-4 bg-accent px-2 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ink">{p.place}</span>
@@ -30,14 +29,7 @@ function ProjectCard({ p, i }: { p: (typeof lidarProjects)[number]; i: number })
       <div className="grid gap-6 p-6 md:grid-cols-[1fr_auto] md:p-8">
         <div>
           <h3 className="text-2xl font-bold tracking-[-0.02em] md:text-3xl">{p.title}</h3>
-          <p className="mt-3 max-w-lg leading-relaxed text-mute">{p.text}</p>
-          <ul className="mt-5 flex flex-wrap gap-2">
-            {p.tags.map((t) => (
-              <li key={t} className="border border-line-strong px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-bone/80">
-                {t}
-              </li>
-            ))}
-          </ul>
+          <p className="mt-2 text-mute">{p.text}</p>
         </div>
         <div className="md:text-right">
           <p className="font-display text-5xl font-extrabold tracking-[-0.04em] text-accent">{p.metric}</p>
@@ -51,39 +43,17 @@ function ProjectCard({ p, i }: { p: (typeof lidarProjects)[number]; i: number })
 /** Gerçek saha işleri (kaynak: şirketin LinkedIn paylaşımları). */
 export default function LidarProjects() {
   return (
-    <section className="relative border-t border-line py-24 md:py-36">
+    <section className="relative border-t border-line py-24 md:py-32">
       <div className="mx-auto max-w-[1600px] px-4 md:px-8">
-        <SectionHeading
-          index="08"
-          eyebrow="Saha referansları"
-          title={
-            <>
-              Gökyüzünden
-              <br />
-              <span className="text-accent">kilometrelerce</span> veri.
-            </>
-          }
-          intro="Yol koridorlarından geniş alan taramalarına, son projelerimizden kesitler ve sahada edindiğimiz deneyim."
-        />
-        <div className="mt-16 grid gap-6 lg:grid-cols-2">
+        <p className="eyebrow flex items-center gap-3">
+          <span className="text-accent">06</span>
+          <span className="h-px w-8 bg-line-strong" />
+          Projeler
+        </p>
+        <h2 className="display-lg mt-6">Sahadan.</h2>
+        <div className="mt-14 grid gap-6 lg:grid-cols-2">
           {lidarProjects.map((p, i) => (
             <ProjectCard key={p.title} p={p} i={i} />
-          ))}
-        </div>
-        <div className="mt-6 grid gap-6 md:grid-cols-[auto_1fr_1fr]">
-          <p className="eyebrow pt-6 md:w-40">LiDAR nerede fark yaratır?</p>
-          {lidarInsights.map((x, i) => (
-            <motion.div
-              key={x.title}
-              className="border-l-2 border-accent bg-ink-2 p-6"
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1, duration: 0.6 }}
-            >
-              <p className="text-lg font-bold">{x.title}</p>
-              <p className="mt-2 text-sm leading-relaxed text-mute">{x.text}</p>
-            </motion.div>
           ))}
         </div>
         <a
@@ -92,7 +62,7 @@ export default function LidarProjects() {
           rel="noreferrer"
           className="mt-8 inline-flex items-center gap-2 border-b border-line-strong pb-1 text-sm transition-colors hover:border-accent hover:text-accent"
         >
-          Tüm paylaşımlar LinkedIn'de →
+          LinkedIn'de daha fazlası →
         </a>
       </div>
     </section>

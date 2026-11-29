@@ -16,14 +16,15 @@ function SurveyVisual() {
       <MediaPlaceholder label="Drone havadan arazi çekimi — video önerilir" tone="cool" className="absolute inset-0 opacity-70" hideLabel />
       <div className="absolute inset-0 bg-grid" />
       {/* nokta bulutu dokusu */}
-      <div className="absolute inset-0 bg-[radial-gradient(rgb(34_211_238/.55)_1px,transparent_1.5px)] [background-size:9px_9px] [mask-image:radial-gradient(ellipse_at_40%_40%,black_10%,transparent_65%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(rgb(var(--color-accent-rgb)/.5)_1px,transparent_1.5px)] [background-size:9px_9px] [mask-image:radial-gradient(ellipse_at_40%_40%,black_10%,transparent_65%)]" />
       <svg viewBox="0 0 900 900" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden>
         {lines.map((d, i) => (
           <motion.path
             key={i}
             d={d}
             fill="none"
-            stroke={i === 4 ? '#22D3EE' : 'rgb(56 189 248 / 0.28)'}
+            stroke="currentColor"
+            className={i === 4 ? 'text-accent' : 'text-accent/30'}
             strokeWidth={i === 4 ? 1.6 : 0.9}
             initial={{ pathLength: 0, opacity: 0 }}
             whileInView={{ pathLength: 1, opacity: 1 }}
@@ -58,7 +59,8 @@ function BuildVisual() {
         <path d="M420 300 L480 300 L860 900 L40 900 Z" fill="url(#road)" />
         <motion.path
           d="M420 300 L40 900 M480 300 L860 900"
-          stroke="rgb(255 240 225 / .4)"
+          stroke="currentColor"
+          className="text-bone/40"
           strokeWidth="3"
           initial={{ pathLength: 0 }}
           whileInView={{ pathLength: 1 }}
@@ -94,7 +96,7 @@ export default function SplitHero() {
   const focused = (s: Sector) => chosen === s || hover === s
 
   return (
-    <section id="sektorler" className="force-dark relative flex flex-col overflow-hidden bg-black md:h-[100svh] md:min-h-[640px] md:flex-row" aria-label="Faaliyet alanları">
+    <section id="sektorler" className="relative flex flex-col overflow-hidden bg-ink md:h-[100svh] md:min-h-[640px] md:flex-row" aria-label="Faaliyet alanları">
       <HeroPanel
         sector="harita"
         align="left"
@@ -128,11 +130,11 @@ export default function SplitHero() {
         className="relative z-10 h-[2px] w-full flex-none bg-bone md:h-full md:w-[2px]"
         animate={{ opacity: chosen ? 0 : 1 }}
       >
-        <span className="absolute bottom-10 left-1/2 hidden -translate-x-1/2 whitespace-nowrap border-2 border-bone bg-black px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-bone md:block">
+        <span className="absolute bottom-10 left-1/2 hidden -translate-x-1/2 whitespace-nowrap border-2 border-bone bg-ink px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-bone md:block">
           Faaliyet Alanlarımız
         </span>
         <motion.span
-          className="absolute left-1/2 top-1/2 grid h-[76px] w-[76px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-[6px] border-black bg-bone shadow-[0_0_0_2px_#ebe8e2]"
+          className="absolute left-1/2 top-1/2 grid h-[76px] w-[76px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-[6px] border-ink bg-bone shadow-[0_0_0_2px_var(--color-bone)]"
           initial={{ scale: 0 }}
           whileInView={{ scale: 1 }}
           viewport={{ once: true }}
