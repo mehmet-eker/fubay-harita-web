@@ -22,9 +22,9 @@ export default function ConstructionHero() {
           </linearGradient>
         </defs>
         <path d="M770 380 L830 380 L1500 900 L100 900 Z" fill="url(#c-road)" />
-        <path d="M770 380 L100 900 M830 380 L1500 900" stroke="rgb(235 232 226 / .3)" strokeWidth="2" />
+        <path d="M770 380 L100 900 M830 380 L1500 900" stroke="currentColor" strokeWidth="2" className="text-bone/30" />
         <motion.path d="M800 380 L800 900" stroke="#F97316" strokeWidth="8" strokeDasharray="44 36" style={{ strokeDashoffset: dash }} />
-        <line x1="0" y1="380" x2="1600" y2="380" stroke="rgb(255 255 255 / .08)" />
+        <line x1="0" y1="380" x2="1600" y2="380" stroke="currentColor" className="text-bone/10" />
       </svg>
       <div className="absolute inset-0 bg-lanes opacity-70" />
       <div className="absolute inset-x-0 top-16 h-1.5 bg-hazard opacity-80 md:top-[72px]" />

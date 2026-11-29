@@ -179,7 +179,7 @@ export default function TerrainModel() {
     <section ref={ref} className="relative overflow-hidden border-t border-line bg-ink-2 py-24 md:py-32">
       <div className="mx-auto grid max-w-[1600px] items-center gap-12 px-4 md:px-8 lg:grid-cols-12">
         <div className="order-2 lg:order-1 lg:col-span-7">
-          <div className="relative aspect-[4/3] w-full border border-line bg-ink">
+          <div className="force-dark theme-harita relative aspect-[4/3] w-full border border-line bg-ink">
             <div className="absolute inset-0 bg-grid opacity-40" />
             <TerrainCanvas mode={mode} tilt={tilt} />
             <span className="absolute left-4 top-4 font-mono text-[10px] uppercase tracking-[0.16em] text-mute">

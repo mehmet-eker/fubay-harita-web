@@ -32,7 +32,7 @@ export default function PointCloudSection() {
         </div>
 
         <div className="relative md:col-span-7">
-          <div className="relative aspect-square w-full border border-line bg-ink sm:aspect-[4/3]">
+          <div className="force-dark theme-harita relative aspect-square w-full border border-line bg-ink sm:aspect-[4/3]">
             <div className="absolute inset-0 bg-grid opacity-50" />
             <PointCloud className="relative cursor-crosshair" count={12000} />
             <span className="absolute left-4 top-4 font-mono text-[10px] uppercase tracking-[0.16em] text-mute">LAS 1.4 · ~12K nokta önizleme</span>

@@ -69,7 +69,7 @@ export default function ScanReveal() {
             </dl>
           </div>
 
-          <div className="relative aspect-[4/5] max-h-[62svh] w-full overflow-hidden border border-line sm:aspect-[16/9]">
+          <div className="force-dark theme-harita relative aspect-[4/5] max-h-[62svh] w-full overflow-hidden border border-line sm:aspect-[16/9]">
             {/* Alt katman: ham (sınıflandırılmamış) nokta bulutu */}
             {/* GÖRSEL: Ham LiDAR nokta bulutu ekran görüntüsü (yoğunluk/intensity renkli). src="/images/survey/raw-cloud.jpg" */}
             <MediaPlaceholder label="Ham LiDAR nokta bulutu (sınıflandırılmamış)" tone="neutral" className="absolute inset-0" hideLabel>

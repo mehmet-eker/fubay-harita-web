@@ -4,6 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0B0D10" />
+    <script>
+      // Kayıtlı açık/koyu mod tercihini sayfa çizilmeden önce uygula (yanıp sönmeyi önler)
+      try {
+        if (localStorage.getItem('fubay-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light'
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f5f3ef')
+        }
+      } catch (e) {}
+    </script>
     <meta name="description" content="FUBAY — Harita Mühendisliği ve İnşaat. Drone ile haritalama, LiDAR tarama, yol yapımı, altyapı ve asfaltlama." />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="tr_TR" />

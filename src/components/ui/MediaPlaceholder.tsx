@@ -40,7 +40,7 @@ export default function MediaPlaceholder({
 }: Props) {
   return (
     <div
-      className={`relative isolate overflow-hidden bg-ink-2 ${className}`}
+      className={`force-dark relative isolate overflow-hidden bg-ink-2 ${className}`}
       style={{ aspectRatio: ratio, ...style }}
     >
       {/* === GERÇEK GÖRSEL / VİDEO BURAYA ===

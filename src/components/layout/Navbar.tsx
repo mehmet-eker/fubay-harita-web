@@ -6,9 +6,10 @@ import type { Sector } from '../../data/content'
 import { useScrollTo } from '../../lib/lenis'
 import BrandLogo from '../ui/BrandLogo'
 import SectorSwitcher from './SectorSwitcher'
+import ThemeToggle from './ThemeToggle'
 
-export function Logo({ subtitle = false }: { subtitle?: boolean }) {
-  return <BrandLogo subtitle={subtitle} />
+export function Logo({ subtitle = false, compact = false }: { subtitle?: boolean; compact?: boolean }) {
+  return <BrandLogo subtitle={subtitle} compact={compact} />
 }
 
 export default function Navbar() {
@@ -30,11 +31,13 @@ export default function Navbar() {
     >
       <nav className="mx-auto flex h-16 max-w-[1600px] items-center justify-between gap-3 px-4 md:h-[72px] md:px-8">
         <Link to="/" aria-label="FUBAY ana sayfa" className="shrink-0">
-          <Logo />
+          <Logo compact />
         </Link>
 
         <SectorSwitcher active={active} />
 
+        <div className="flex shrink-0 items-center gap-2">
+        <ThemeToggle />
         <button
           type="button"
           onClick={() => scrollTo('#iletisim')}
@@ -43,6 +46,7 @@ export default function Navbar() {
           <span className="hidden md:inline">Teklif Al</span>
           <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </button>
+        </div>
       </nav>
     </motion.header>
   )

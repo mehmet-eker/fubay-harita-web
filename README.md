@@ -20,6 +20,10 @@ Navbar'daki switcher iki sektör arasında geçiş yapar; "Teklif Al" butonu bul
 ## Sektör temaları
 `.theme-harita` (lacivert zemin + cyan) ve `.theme-insaat` (asfalt antrasit + #F97316) sınıfları `src/styles/index.css` içinde; `ink`, `line`, `mute` ve `accent` renklerini ezer. Bileşenlerde sabit renk yerine `text-accent`, `bg-ink` vb. kullanın — sayfa hangi temadaysa otomatik uyum sağlar.
 
+## Açık / koyu mod
+Navbar'daki ay/güneş düğmesi. Varsayılan koyu; seçim `localStorage` (`fubay-theme`) içinde saklanır ve `index.html`'deki küçük betikle sayfa çizilmeden uygulanır.
+Açık mod renkleri `src/styles/index.css` içinde `:root[data-theme='light']` ve sektör temalarının açık karşılıklarında. Fotoğraf/medya gibi davranan alanlara `force-dark` sınıfı verilir (sektör seçim panelleri, görsel yer tutucular, 3D görüntüleyiciler) — açık modda da koyu kalırlar.
+
 ## Yayınlama
 Site, Cloudflare **Worker** (statik varlıklar) olarak `fubay-harita-web` adıyla yayında:
 https://fubay-harita-web.mehmeteker0646.workers.dev

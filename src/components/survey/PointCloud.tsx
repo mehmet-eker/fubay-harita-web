@@ -63,6 +63,9 @@ export default function PointCloud({ className = '', count = 9000, zoom = 0.62, 
 
     const draw = () => {
       ctx.clearRect(0, 0, w, h)
+      // açık zeminde (açık mod, force-dark dışı) süpürme rengi koyu olmalı
+      const light = document.documentElement.dataset.theme === 'light' && !canvas.closest('.force-dark')
+      const hitColor = light ? 'rgba(8,51,68,0.9)' : 'rgba(236,254,255,0.95)'
       const s = Math.min(w, h) * zoom
       const cos = Math.cos(angle)
       const sin = Math.sin(angle)
@@ -77,13 +80,13 @@ export default function PointCloud({ className = '', count = 9000, zoom = 0.62, 
         const sx = w / 2 + rx * s * k
         const sy = h / 2 - ry * s * k + h * 0.05
         const t = Math.max(0, Math.min(1, (p.h + 0.05) / 0.38))
-        // düşük: koyu mavi → yüksek: elektrik cyan
-        const r = Math.round(37 + (34 - 37) * t)
-        const g = Math.round(99 + (211 - 99) * t)
-        const b = Math.round(235 + (238 - 235) * t)
+        // koyu mod: koyu mavi → elektrik cyan · açık mod: lacivert → koyu cyan (açık zeminde okunur)
+        const r = light ? Math.round(30 + (8 - 30) * t) : Math.round(37 + (34 - 37) * t)
+        const g = light ? Math.round(58 + (120 - 58) * t) : Math.round(99 + (211 - 99) * t)
+        const b = light ? Math.round(138 + (150 - 138) * t) : Math.round(235 + (238 - 235) * t)
         const hit = sweep && Math.abs(p.x - sweepX) < 0.035
-        ctx.fillStyle = hit ? 'rgba(236,254,255,0.95)' : `rgba(${r},${g},${b},${0.35 + t * 0.6})`
-        const size = (hit ? 1.9 : 1.1) * k
+        ctx.fillStyle = hit ? hitColor : `rgba(${r},${g},${b},${(light ? 0.5 : 0.35) + t * (light ? 0.45 : 0.6)})`
+        const size = (hit ? 1.9 : light ? 1.5 : 1.1) * k
         ctx.fillRect(sx, sy, size, size)
       }
     }

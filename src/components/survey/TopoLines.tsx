@@ -22,7 +22,7 @@ function Label({ x, y, text, progress, at }: { x: number; y: number; text: strin
   return (
     <motion.g style={{ opacity }}>
       <circle cx={x} cy={y} r={3} fill="#22D3EE" />
-      <text x={x + 10} y={y + 4} fill="rgb(235 232 226 / .7)" fontSize="13" fontFamily="JetBrains Mono, monospace">
+      <text x={x + 10} y={y + 4} fill="currentColor" className="text-bone/70" fontSize="13" fontFamily="JetBrains Mono, monospace">
         {text}
       </text>
     </motion.g>

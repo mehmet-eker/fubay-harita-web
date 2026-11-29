@@ -94,7 +94,7 @@ export default function SplitHero() {
   const focused = (s: Sector) => chosen === s || hover === s
 
   return (
-    <section id="sektorler" className="relative flex flex-col overflow-hidden bg-black md:h-[100svh] md:min-h-[640px] md:flex-row" aria-label="Faaliyet alanları">
+    <section id="sektorler" className="force-dark relative flex flex-col overflow-hidden bg-black md:h-[100svh] md:min-h-[640px] md:flex-row" aria-label="Faaliyet alanları">
       <HeroPanel
         sector="harita"
         align="left"

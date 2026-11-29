@@ -20,11 +20,12 @@ export function BrandMark({ className = 'h-8 w-auto', color = BRAND_GOLD }: { cl
   )
 }
 
-export default function BrandLogo({ subtitle = false, className = '' }: { subtitle?: boolean; className?: string }) {
+export default function BrandLogo({ subtitle = false, compact = false, className = '' }: { subtitle?: boolean; compact?: boolean; className?: string }) {
   return (
     <span className={`flex items-center gap-2.5 ${className}`}>
       <BrandMark className="h-9 w-auto" />
-      <span className="flex flex-col leading-none">
+      {/* compact: dar ekranlarda (navbar) sadece pin logosu */}
+      <span className={`flex-col leading-none ${compact ? 'hidden sm:flex' : 'flex'}`}>
         <span className="font-display text-[1.35rem] font-extrabold tracking-[0.02em]" style={{ color: BRAND_GOLD }}>
           FUBAY
         </span>
