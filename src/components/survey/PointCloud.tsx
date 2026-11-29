@@ -179,20 +179,17 @@ export default function PointCloud({ className = '', count = 9000, zoom = 0.62, 
       ctx.putImageData(img, 0, 0)
     }
 
-    // Telefonda: kaydırma sırasında çizimi duraklat, aksi halde 30 fps — kaydırma akıcı kalsın
-    let lastScroll = 0
+    // Telefonda 30 fps çiz (kaydırma sırasında da döner) — ana iş parçacığı kaydırmaya yetişsin
     let odd = false
-    const onScroll = () => {
-      lastScroll = performance.now()
-    }
+    const step = isTouch ? 2 : 1
     const loop = () => {
       if (visible) raf = requestAnimationFrame(loop)
       if (isTouch) {
         odd = !odd
-        if (odd || performance.now() - lastScroll < 180) return
+        if (odd) return
       }
-      angle += (scene ? 0.0011 : 0.0016) * (isTouch ? 2 : 1)
-      sweepX = sweepX > extentX ? -extentX : sweepX + (scene ? 0.007 : 0.006)
+      angle += (scene ? 0.0011 : 0.0016) * step
+      sweepX = sweepX > extentX ? -extentX : sweepX + (scene ? 0.007 : 0.006) * step
       tilt += (targetTilt - tilt) * 0.05
       draw()
     }
@@ -212,13 +209,11 @@ export default function PointCloud({ className = '', count = 9000, zoom = 0.62, 
     draw()
     io.observe(canvas)
     window.addEventListener('resize', resize)
-    if (isTouch) window.addEventListener('scroll', onScroll, { passive: true })
     canvas.addEventListener('pointermove', onMove)
     return () => {
       cancelAnimationFrame(raf)
       io.disconnect()
       window.removeEventListener('resize', resize)
-      window.removeEventListener('scroll', onScroll)
       canvas.removeEventListener('pointermove', onMove)
     }
   }, [count, zoom, sweep, variant, offsetY, offsetX])
