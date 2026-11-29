@@ -1,9 +1,9 @@
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
-import { aboutStats } from '../../data/content'
+import { aboutStats, workRegions } from '../../data/content'
 import Counter from '../ui/Counter'
 
-const words = ['LiDAR', 'Nokta Bulutu', 'DTM / DSM', 'Halihazır Harita', 'Yol Yapımı', 'Altyapı', 'Asfaltlama']
+const words = ['LiDAR', 'Nokta Bulutu', 'Ortofoto', 'Yol Yapımı', 'Çevre Düzenleme', 'Parke Taşı', 'Kaldırım & Bordür']
 
 /** "Rakamlarla FUBAY" — her iki deneyimin altında ortak kurumsal güven bandı. */
 export default function AboutStats() {
@@ -43,6 +43,8 @@ export default function AboutStats() {
             {/* METİN: Kuruluş hikayesi, belgeler (ISO 9001, vb.) ve referans kurumlar buraya. */}
             Kamu ve özel sektör için harita, altyapı ve üstyapı projelerinde; planlamadan teslimata kadar tek sorumluluk, tek veri zinciri.
           </p>
+          <p className="eyebrow mt-10">Sahada olduğumuz iller</p>
+          <p className="mt-3 max-w-md leading-relaxed text-bone/85">{workRegions.join(' · ')}</p>
         </div>
 
         <div className="grid grid-cols-2 gap-px self-end overflow-hidden border border-line bg-line md:col-span-7">

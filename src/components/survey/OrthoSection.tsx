@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion'
-import { useMemo, useRef } from 'react'
+import { useRef } from 'react'
 
 const COLS = 8
 const ROWS = 5
@@ -10,50 +10,6 @@ const END = 0.85
 const order = Array.from({ length: ROWS }, (_, r) =>
   Array.from({ length: COLS }, (_, c) => r * COLS + (r % 2 ? COLS - 1 - c : c)),
 ).flat()
-
-function rand(seed: number) {
-  let s = seed
-  return () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646
-}
-
-/**
- * Sentetik ortofoto (tarla parselleri, yol, dere, yapılar).
- * GÖRSEL: Gerçek bir ortofoto mozaiği ile değiştirin → <img src="/images/harita/ortofoto.jpg" className="absolute inset-0 h-full w-full object-cover" />
- */
-function FakeOrtho() {
-  const parcels = useMemo(() => {
-    const r = rand(7)
-    const tones = ['#4b5a3a', '#5d6b44', '#6f6a45', '#7a7050', '#3f4f33', '#837a5c', '#56633f']
-    const out: { x: number; y: number; w: number; h: number; c: string; rot: number }[] = []
-    for (let y = 0; y < 500; y += 50 + r() * 30) {
-      for (let x = 0; x < 800; x += 60 + r() * 70) {
-        out.push({ x, y, w: 60 + r() * 80, h: 50 + r() * 40, c: tones[Math.floor(r() * tones.length)], rot: (r() - 0.5) * 6 })
-      }
-    }
-    return out
-  }, [])
-  const houses = useMemo(() => {
-    const r = rand(99)
-    return Array.from({ length: 26 }, () => ({ x: 470 + r() * 160, y: 60 + r() * 150, s: 8 + r() * 10 }))
-  }, [])
-  return (
-    <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden>
-      <rect width="800" height="500" fill="#4a5638" />
-      {parcels.map((p, i) => (
-        <rect key={i} x={p.x} y={p.y} width={p.w} height={p.h} fill={p.c} stroke="#2f3a24" strokeWidth="1.5" transform={`rotate(${p.rot} ${p.x} ${p.y})`} />
-      ))}
-      {/* dere */}
-      <path d="M-10 420 C 120 380, 200 470, 330 420 S 520 330, 640 380 S 780 470, 820 440" stroke="#2b4a55" strokeWidth="14" fill="none" />
-      {/* yol */}
-      <path d="M-10 120 C 200 140, 360 60, 520 150 S 720 260, 820 230" stroke="#b9b4a6" strokeWidth="11" fill="none" />
-      <path d="M-10 120 C 200 140, 360 60, 520 150 S 720 260, 820 230" stroke="#8f8a7c" strokeWidth="1" strokeDasharray="10 10" fill="none" />
-      {/* yapılar */}
-      {houses.map((h, i) => (
-        <rect key={i} x={h.x} y={h.y} width={h.s} height={h.s * 0.8} fill="#c9c2b4" stroke="#6b665c" />
-      ))}
-    </svg>
-  )
-}
 
 function Tile({ index, progress }: { index: number; progress: MotionValue<number> }) {
   const step = (END - START) / (COLS * ROWS)
@@ -100,7 +56,8 @@ export default function OrthoSection() {
 
           <div className="lg:col-span-8">
             <div className="relative aspect-[16/10] max-h-[64svh] w-full overflow-hidden border border-line">
-              <FakeOrtho />
+              {/* Fotoğraf: Unsplash (ücretsiz lisans) — gerçek bir ortofoto mozaiğinizle değiştirin */}
+              <img src="/images/harita/ortofoto-tarla.jpg" alt="Tarım arazisinin dikey hava görüntüsü" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
               {/* Uçuş karoları — drone geçtikçe açılır */}
               <div className="absolute inset-0 grid" style={{ gridTemplateColumns: `repeat(${COLS},1fr)`, gridTemplateRows: `repeat(${ROWS},1fr)` }}>
                 {Array.from({ length: COLS * ROWS }, (_, i) => (

@@ -1,6 +1,6 @@
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
-import { constructionStats } from '../../data/content'
+import { constructionStats, sectors } from '../../data/content'
 import Counter from '../ui/Counter'
 import MediaPlaceholder from '../ui/MediaPlaceholder'
 
@@ -32,16 +32,16 @@ export default function ConstructionHero() {
       <div className="relative mx-auto grid max-w-[1600px] gap-12 px-4 pb-16 md:grid-cols-12 md:px-8">
         <div className="md:col-span-7">
           <motion.p className="eyebrow flex items-center gap-3" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}>
-            <span className="border border-accent bg-accent/10 px-2.5 py-1 font-semibold text-accent">02 / İNŞAAT & YOL YAPIMI</span>
-            <span className="h-px w-8 bg-line-strong" />
-            Fubay İnşaat
+            <span className="border border-accent bg-accent/10 px-2.5 py-1 font-semibold text-accent">{sectors.insaat.code}</span>
+            <span className="hidden h-px w-8 bg-line-strong sm:inline-block" />
+            <span className="hidden sm:inline">Fubay İnşaat</span>
           </motion.p>
           <h1 className="display-xl mt-8">
-            {['Yolu', 'sahada', 'açıyoruz.'].map((w, i) => (
-              <span key={w} className="block overflow-hidden pb-[0.06em]">
+            {['Yoldan', 'kaldırıma,', 'sahadayız.'].map((w, i) => (
+              <span key={w} className="-mb-[0.28em] -mt-[0.2em] block overflow-hidden pb-[0.28em] pt-[0.2em]">
                 <motion.span
                   className={`block ${i === 2 ? 'text-accent' : ''}`}
-                  initial={{ y: '105%' }}
+                  initial={{ y: '150%' }}
                   animate={{ y: 0 }}
                   transition={{ duration: 1.1, delay: 0.5 + i * 0.1, ease: [0.16, 1, 0.3, 1] }}
                 >
@@ -56,7 +56,7 @@ export default function ConstructionHero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1, duration: 0.8 }}
           >
-            Yol yapımı, altyapı ve asfaltlama: kazıdan son kat aşınmaya kadar güzergahın her metresi, kendi harita verimizle ve kendi makine parkımızla.
+            Yol yapımı, çevre düzenleme, parke taşı döşeme ve kaldırım–bordür işleri — kendi harita verimiz ve makine parkımızla.
           </motion.p>
         </div>
 
@@ -67,8 +67,9 @@ export default function ConstructionHero() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.9, duration: 1 }}
         >
-          {/* GÖRSEL: Asfalt serimi sırasında drone'dan dikey çekim (öneri: 1080x1350, video da olabilir) */}
-          <MediaPlaceholder ratio="4/5" label="Asfalt serimi — dikey drone çekimi" tone="warm" className="border border-line">
+          {/* GÖRSEL: Sahadan dikey çekim — yol, parke taşı veya peyzaj işi (öneri: 1080x1350, video da olabilir) */}
+          <MediaPlaceholder ratio="4/5" label="Asfalt serimi — finişer"
+            src="/images/insaat/hero-asfalt-finiser.jpg" tone="warm" className="border border-line">
             <span className="absolute left-4 top-4 bg-accent px-2 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ink">Sahada · Canlı</span>
           </MediaPlaceholder>
         </motion.div>

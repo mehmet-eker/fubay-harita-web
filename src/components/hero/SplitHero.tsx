@@ -12,11 +12,10 @@ function SurveyVisual() {
   const lines = useMemo(() => [...hill(330, 300, 260, 9, 3), ...hill(760, 560, 200, 7, 41), ...hill(120, 720, 150, 5, 77)], [])
   return (
     <div className="absolute inset-0">
-      {/* GÖRSEL: Drone ile çekilmiş havadan arazi videosu/fotoğrafı (öneri: 1920x1080+, yavaş kayan drone çekimi) */}
-      <MediaPlaceholder label="Drone havadan arazi çekimi — video önerilir" tone="cool" className="absolute inset-0 opacity-70" hideLabel />
-      <div className="absolute inset-0 bg-grid" />
-      {/* nokta bulutu dokusu */}
-      <div className="absolute inset-0 bg-[radial-gradient(rgb(var(--color-accent-rgb)/.5)_1px,transparent_1.5px)] [background-size:9px_9px] [mask-image:radial-gradient(ellipse_at_40%_40%,black_10%,transparent_65%)]" />
+      {/* Gerçek saha fotoğrafı: D-400 LiDAR işi (LinkedIn) */}
+      <div className="absolute inset-0">
+        <MediaPlaceholder label="İHA, D-400 karayolu kenarında" src="/images/harita/d400-drone.jpg" className="h-full w-full" hideLabel />
+      </div>
       <svg viewBox="0 0 900 900" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden>
         {lines.map((d, i) => (
           <motion.path
@@ -37,10 +36,10 @@ function SurveyVisual() {
       {/* transform ile hareket eder (top değil) → her karede yeniden yerleşim hesabı yok */}
       <div className="anim-scan-y pointer-events-none absolute inset-0 will-change-transform">
         <div className="absolute inset-x-0 top-0 h-px bg-accent glow-accent">
-          <span className="absolute -top-5 right-4 font-mono text-[10px] tracking-[0.2em] text-accent">LIDAR · SCAN</span>
+          <span className="absolute -top-5 right-4 hidden font-mono text-[10px] tracking-[0.2em] text-accent md:block">LIDAR · SCAN</span>
         </div>
       </div>
-      <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-ink/30" />
+      <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-ink/10" />
     </div>
   )
 }
@@ -49,31 +48,11 @@ function SurveyVisual() {
 function BuildVisual() {
   return (
     <div className="absolute inset-0">
-      {/* GÖRSEL: Asfalt serimi / yol yapımı videosu-fotoğrafı (öneri: finişer, silindir, gün batımı ışığı) */}
-      <MediaPlaceholder label="Asfalt serimi — video önerilir" tone="warm" className="absolute inset-0 opacity-70" hideLabel />
-      <div className="absolute inset-0 bg-lanes" />
-      <svg viewBox="0 0 900 900" preserveAspectRatio="xMidYMax slice" className="absolute inset-0 h-full w-full" aria-hidden>
-        <defs>
-          <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#1c1c1c" stopOpacity="0" />
-            <stop offset="1" stopColor="#1c1c1c" stopOpacity="1" />
-          </linearGradient>
-        </defs>
-        <path d="M420 300 L480 300 L860 900 L40 900 Z" fill="url(#road)" />
-        <motion.path
-          d="M420 300 L40 900 M480 300 L860 900"
-          stroke="currentColor"
-          className="text-bone/40"
-          strokeWidth="3"
-          initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 1.6 }}
-        />
-        <path d="M450 300 L450 900" stroke="#F97316" strokeWidth="7" strokeDasharray="40 40" className="anim-road-dash" />
-        <line x1="0" y1="300" x2="900" y2="300" stroke="rgb(255 255 255 / .08)" />
-      </svg>
-      <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-ink/40" />
+      {/* Fotoğraf: Unsplash (ücretsiz lisans) — kendi saha fotoğrafınızla değiştirebilirsiniz */}
+      <div className="absolute inset-0">
+        <MediaPlaceholder label="Asfalt serimi — silindir ve finişer" src="/images/insaat/panel-yol-yapimi.jpg" className="h-full w-full" hideLabel />
+      </div>
+      <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-ink/10" />
       <div className="absolute inset-x-0 bottom-0 h-2 bg-hazard" />
     </div>
   )

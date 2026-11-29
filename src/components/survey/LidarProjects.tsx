@@ -20,11 +20,11 @@ function ProjectCard({ p, i }: { p: (typeof lidarProjects)[number]; i: number })
             alt={p.media}
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            className="h-full w-full object-cover"
           />
         ) : (
           // Fotoğraf yoksa projenin çıktısını (nokta bulutu) canlı göster
-          <PointCloud count={6000} zoom={0.8} className="cursor-crosshair" />
+          <PointCloud variant="scene" count={18000} zoom={0.5} offsetY={0.06} className="cursor-crosshair" />
         )}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
         <span className="absolute left-4 top-4 bg-accent px-2 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ink">{p.place}</span>
@@ -61,7 +61,7 @@ export default function LidarProjects() {
           ))}
         </div>
 
-        {/* Saha fotoğrafları — D-400 Serik–Alanya */}
+        {/* Saha fotoğrafları — LinkedIn ve Instagram paylaşımlarından */}
         <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-6">
           {fieldPhotos.map((f, i) => (
             <motion.figure
@@ -74,10 +74,10 @@ export default function LidarProjects() {
             >
               <img
                 src={f.src}
-                alt={`${f.caption} — D-400 Serik–Alanya`}
+                alt={f.caption}
                 loading="lazy"
                 decoding="async"
-                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                className="h-full w-full object-cover"
               />
               <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-3 pt-10 font-mono text-[10px] uppercase tracking-[0.14em] text-white md:p-4 md:pt-12">
                 {f.caption}
@@ -92,7 +92,15 @@ export default function LidarProjects() {
           rel="noreferrer"
           className="mt-8 inline-flex items-center gap-2 border-b border-line-strong pb-1 text-sm transition-colors hover:border-accent hover:text-accent"
         >
-          LinkedIn'de daha fazlası →
+          LinkedIn →
+        </a>
+        <a
+          href={company.instagram}
+          target="_blank"
+          rel="noreferrer"
+          className="ml-6 mt-8 inline-flex items-center gap-2 border-b border-line-strong pb-1 text-sm transition-colors hover:border-accent hover:text-accent"
+        >
+          Instagram · @fubayharita →
         </a>
       </div>
     </section>

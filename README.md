@@ -39,6 +39,8 @@ npx.cmd wrangler deploy
 - Özel alan adı bağlamak için: Cloudflare Dashboard → Workers & Pages → fubay-harita-web → Settings → Domains & Routes (alan adının DNS'i Cloudflare'de olmalı).
 
 ## İçerik ve görseller
+- **Fotoğraf kaynakları:** `IMAGE-CREDITS.md` — firmanın kendi fotoğrafları (LinkedIn) ve Unsplash'ten alınan temsili fotoğraflar. Kendi saha fotoğraflarınız olunca aynı dosya adıyla değiştirin.
+- **Logo:** `src/components/ui/BrandLogo.tsx` (SVG); orijinal dosya `public/brand/fubay-logo-full.jpg`.
 - **Tüm metinler ve rakamlar:** `src/data/content.ts` (rakamlar örnek değerdir — güncelleyin).
 - **Görseller:** Kodda `GÖRSEL:` yorumu olan her yer bir `MediaPlaceholder`'dır. Gerçek dosyayı `public/images/...` altına koyup bileşene `src="/images/..."` (veya video için `video="/videos/..."`) vermeniz yeterli; oran ve karartma overlay'i hazır.
   ```bash

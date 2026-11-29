@@ -1,4 +1,5 @@
 import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from 'framer-motion'
+import { Check } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { phases } from '../../data/content'
 import MediaPlaceholder from '../ui/MediaPlaceholder'
@@ -63,7 +64,7 @@ function RoadRail({ progress }: { progress: MotionValue<number> }) {
       {/* Finişer işaretçisi */}
       <div className="absolute z-10 -translate-x-1/2 -translate-y-1/2" style={{ left: `${pos.x}%`, top: `${pos.y}%` }}>
         <span className="block h-4 w-4 rotate-45 border-2 border-ink bg-accent glow-accent md:h-5 md:w-5" />
-        <motion.span className="absolute left-7 top-1/2 hidden -translate-y-1/2 whitespace-nowrap bg-ink px-2 py-1 font-mono text-[10px] text-bone md:block">
+        <motion.span className="absolute right-full top-1/2 mr-3 hidden -translate-y-1/2 whitespace-nowrap bg-ink px-2 py-1 font-mono text-[10px] text-bone md:block">
           {km}
         </motion.span>
       </div>
@@ -95,18 +96,19 @@ function PhaseCard({ phase, index }: { phase: (typeof phases)[number]; index: nu
       <div className={`relative grid w-full items-center gap-10 lg:grid-cols-2 ${flip ? 'lg:[&>*:first-child]:order-2' : ''}`}>
         <motion.div style={{ y: mediaY }}>
           {/* GÖRSEL: {phase.media} — src="/images/insaat/phase-0X.jpg" */}
-          <MediaPlaceholder ratio="4/3" label={phase.media} tone="warm" className="border border-line" />
+          <MediaPlaceholder ratio="4/3" label={phase.media} src={phase.src} tone="warm" className="border border-line" />
         </motion.div>
 
         <motion.div style={{ y: textY }}>
           <p className="font-mono text-xs tracking-[0.16em] text-accent">AŞAMA {phase.no}</p>
           <h3 className="mt-3 font-display text-5xl font-extrabold tracking-[-0.04em] md:text-7xl">{phase.title}</h3>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-mute">{phase.text}</p>
-          <ul className="mt-8 divide-y divide-line border-y border-line">
+          {/* Bilgi etiketleri — tıklanabilir görünmesin diye satır/çizgi değil, sade onay işaretli liste */}
+          <ul className="mt-7 space-y-2.5">
             {phase.specs.map((s) => (
-              <li key={s} className="flex items-center justify-between py-3 font-mono text-[11px] uppercase tracking-[0.14em]">
-                <span className="text-bone/85">{s}</span>
-                <span className="h-1.5 w-1.5 bg-accent" />
+              <li key={s} className="flex items-center gap-2.5 text-[15px] text-mute">
+                <Check className="h-4 w-4 shrink-0 text-accent" strokeWidth={2.5} aria-hidden />
+                {s}
               </li>
             ))}
           </ul>
@@ -126,12 +128,12 @@ export default function RoadPhases() {
         <p className="eyebrow flex items-center gap-3">
           <span className="text-accent">03</span>
           <span className="h-px w-8 bg-line-strong" />
-          Proje aşamaları
+          İş akışı
         </p>
         <h2 className="display-lg mt-6 max-w-4xl">
-          Kazıdan asfalta,
+          Kazıdan kaplamaya,
           <br />
-          <span className="text-outline">tek güzergah.</span>
+          <span className="text-bone/35">tek ekip.</span>
         </h2>
       </div>
 

@@ -32,10 +32,10 @@ export default function PointCloudSection() {
         <div className="relative md:col-span-7">
           <div className="relative aspect-square w-full border border-line bg-ink sm:aspect-[4/3]">
             <div className="absolute inset-0 bg-grid opacity-50" />
-            <PointCloud className="relative cursor-crosshair" count={12000} />
-            <span className="absolute left-4 top-4 font-mono text-[10px] uppercase tracking-[0.16em] text-mute">LAS 1.4 · ~12K nokta önizleme</span>
+            <PointCloud variant="scene" className="relative cursor-crosshair" count={40000} zoom={0.44} offsetY={0.06} />
+            <span className="absolute left-4 top-4 font-mono text-[10px] uppercase tracking-[0.16em] text-mute">LAS 1.4 · ~40K nokta · yükseklik renkli</span>
             <span className="absolute bottom-4 right-4 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-mute">
-              <span className="h-2 w-6 bg-gradient-to-r from-blue-600 to-accent" /> Yükseklik
+              <span className="h-2 w-10" style={{ background: 'linear-gradient(90deg,#2648a8,#1e84cd,#22b8be,#3ebe78,#a8ce48,#ecc440,#ee802e)' }} /> Yükseklik
             </span>
           </div>
         </div>

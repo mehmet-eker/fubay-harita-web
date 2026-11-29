@@ -1,8 +1,8 @@
 import { motion } from 'framer-motion'
-import { Boxes, Route, ScanLine, Zap } from 'lucide-react'
+import { Boxes, Map as MapIcon, Mountain, Route, ScanLine, Zap } from 'lucide-react'
 import { surveyServices, type IconName } from '../../data/content'
 
-const icons: Record<IconName, typeof ScanLine> = { ScanLine, Boxes, Route, Zap }
+const icons: Record<IconName, typeof ScanLine> = { ScanLine, Boxes, Route, Zap, Map: MapIcon, Mountain }
 
 /** Sade hizmet listesi: ikon + başlık + tek satır. */
 export default function ServicesGrid() {
@@ -16,7 +16,7 @@ export default function ServicesGrid() {
         </p>
         <h2 className="display-lg mt-6">Ne yapıyoruz?</h2>
 
-        <div className="mt-14 grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-14 grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
           {surveyServices.map((s, i) => {
             const Icon = icons[s.icon]
             return (
@@ -28,7 +28,6 @@ export default function ServicesGrid() {
                 viewport={{ once: true, margin: '-10%' }}
                 transition={{ duration: 0.7, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
               >
-                <span className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-accent transition-transform duration-700 ease-out group-hover:scale-x-100" />
                 <Icon className="h-7 w-7 text-accent" strokeWidth={1.5} />
                 <h3 className="mt-10 text-xl font-bold tracking-[-0.02em]">{s.title}</h3>
                 <p className="mt-2 text-sm text-mute">{s.text}</p>

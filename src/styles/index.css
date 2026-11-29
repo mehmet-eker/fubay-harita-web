@@ -10,14 +10,17 @@
   --color-mute: #8b919b;
   --color-amber: #f97316;
   --color-cyan: #22d3ee;
-  /* Sektöre göre değişen vurgu rengi (.theme-harita / .theme-insaat ile ezilir) */
-  --color-accent: #f97316;
-  --color-accent-rgb: 249 115 22;
+  /* Marka bronzu (logo) — koyu zeminde okunurluk için bir ton açık */
+  --color-brand: #c08a3e;
+  /* Vurgu rengi: genelde marka bronzu; .theme-harita (cyan) / .theme-insaat (turuncu) ile ezilir */
+  --color-accent: #c08a3e;
+  --color-accent-rgb: 192 138 62;
   --color-amber-soft: #fdba74;
   --color-steel: #8fb3c7;
   --color-asphalt: #1c1d1f;
 
-  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat", "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-logo: "Montserrat", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
 
@@ -56,8 +59,9 @@
   --color-line-strong: rgb(17 20 24 / 0.2);
   --color-bone: #111418;
   --color-mute: #5b616b;
-  --color-accent: #ea580c;
-  --color-accent-rgb: 234 88 12;
+  --color-accent: #a16b24;
+  --color-accent-rgb: 161 107 36;
+  --color-brand: #a16b24;
   --color-amber: #ea580c;
   --color-cyan: #0891b2;
   --fg-rgb: 17 20 24;
@@ -72,8 +76,9 @@
   --color-line-strong: rgb(255 255 255 / 0.16);
   --color-bone: #ebe8e2;
   --color-mute: #8b919b;
-  --color-accent: #f97316;
-  --color-accent-rgb: 249 115 22;
+  --color-accent: #c08a3e;
+  --color-accent-rgb: 192 138 62;
+  --color-brand: #c08a3e;
   --color-amber: #f97316;
   --color-cyan: #22d3ee;
   --fg-rgb: 255 255 255;
@@ -153,6 +158,46 @@
   background-image: repeating-linear-gradient(-45deg, var(--color-accent) 0 10px, #111 10px 20px);
 }
 
+/* ---------- İnşaat hizmet desenleri (tema renklerini kullanır) ---------- */
+/* Yol: asfalt + kesik orta şerit + kenar çizgileri */
+@utility pattern-road {
+  background-color: rgb(var(--fg-rgb) / 0.08);
+  background-image:
+    repeating-linear-gradient(to bottom, var(--color-accent) 0 22px, transparent 22px 44px),
+    linear-gradient(90deg, transparent 12%, rgb(var(--fg-rgb) / 0.35) 12% calc(12% + 3px), transparent calc(12% + 3px) calc(88% - 3px), rgb(var(--fg-rgb) / 0.35) calc(88% - 3px) 88%, transparent 88%);
+  background-size: 6px 100%, 100% 100%;
+  background-position: center, center;
+  background-repeat: no-repeat;
+}
+/* Çevre düzenleme: çim şeritleri + ağaç tepeleri */
+@utility pattern-green {
+  background-color: rgb(34 197 94 / 0.1);
+  background-image:
+    radial-gradient(circle at 22% 35%, rgb(34 197 94 / 0.45) 0 14%, transparent 15%),
+    radial-gradient(circle at 70% 60%, rgb(34 197 94 / 0.35) 0 18%, transparent 19%),
+    radial-gradient(circle at 45% 85%, rgb(34 197 94 / 0.3) 0 10%, transparent 11%),
+    repeating-linear-gradient(115deg, rgb(34 197 94 / 0.12) 0 10px, transparent 10px 20px);
+}
+/* Parke taşı: şaşırtmalı (yarım kaydırmalı) taş dizisi */
+@utility pattern-paver {
+  background-color: rgb(var(--fg-rgb) / 0.06);
+  background-image:
+    linear-gradient(rgb(var(--fg-rgb) / 0.22) 2px, transparent 2px),
+    linear-gradient(90deg, rgb(var(--fg-rgb) / 0.22) 2px, transparent 2px),
+    linear-gradient(90deg, rgb(var(--fg-rgb) / 0.22) 2px, transparent 2px);
+  background-size: 100% 22px, 44px 44px, 44px 44px;
+  background-position: 0 0, 0 0, 22px 22px;
+}
+/* Kaldırım & bordür: üstte kaldırım karoları, ortada bordür, altta yol */
+@utility pattern-curb {
+  background-image:
+    linear-gradient(to bottom, transparent 58%, var(--color-accent) 58% 66%, rgb(var(--fg-rgb) / 0.16) 66%),
+    linear-gradient(rgb(var(--fg-rgb) / 0.18) 2px, transparent 2px),
+    linear-gradient(90deg, rgb(var(--fg-rgb) / 0.18) 2px, transparent 2px);
+  background-size: 100% 100%, 36px 36px, 36px 36px;
+  background-color: rgb(var(--fg-rgb) / 0.05);
+}
+
 /* Lenis */
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
@@ -174,9 +219,10 @@ html.lenis, html.lenis body { height: auto; }
 @utility bg-hatch {
   background-image: repeating-linear-gradient(135deg, rgb(var(--fg-rgb) / 0.035) 0 1px, transparent 1px 10px);
 }
+/* "Hayalet" yazı: önceden kontur (text-stroke) idi; Montserrat'ın üst üste binen
+   harf parçaları konturda bozuk çizgiler gösterdiği için düz, soluk dolguya çevrildi. */
 @utility text-outline {
-  color: transparent;
-  -webkit-text-stroke: 1px rgb(var(--fg-rgb) / 0.25);
+  color: rgb(var(--fg-rgb) / 0.13);
 }
 @utility display-xl {
   font-family: var(--font-display);

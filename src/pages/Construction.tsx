@@ -1,3 +1,4 @@
+import BuildServices from '../components/construction/BuildServices'
 import ConstructionHero from '../components/construction/ConstructionHero'
 import ProjectsStrip from '../components/construction/ProjectsStrip'
 import RoadPhases from '../components/construction/RoadPhases'
@@ -11,6 +12,7 @@ export default function Construction() {
     <PageTransition theme="insaat">
       <main>
         <ConstructionHero />
+        <BuildServices />
         <RoadPhases />
         <ProjectsStrip />
         <AboutStats />

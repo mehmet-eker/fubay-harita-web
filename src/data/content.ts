@@ -19,10 +19,10 @@ export const sectors = {
     path: '/insaat',
     short: 'İnşaat',
     name: 'İnşaat',
-    code: '02 / İNŞAAT & YOL YAPIMI',
-    tagline: 'Yol · Altyapı · Asfalt',
+    code: '02 / İNŞAAT & ÇEVRE DÜZENLEME',
+    tagline: 'Yol · Peyzaj · Parke · Kaldırım',
     cta: 'İnşaat Bölümüne Gir',
-    bullets: ['Yol yapımı', 'Altyapı işleri', 'Asfaltlama', 'Kazı & dolgu'],
+    bullets: ['Yol yapımı', 'Çevre düzenleme', 'Parke taşı döşeme', 'Kaldırım & bordür'],
   },
 } as const
 
@@ -30,9 +30,9 @@ const address = 'Çamlık, Efes Sk. Gürsoy İş Merkezi 33-35 Kat:2 D:5, 34885 
 
 export const company = {
   name: 'FUBAY',
-  legalName: 'Fubay Harita Mühendislik ve Drone Hizmetleri',
-  legalFull: 'Fubay Harita Mühendislik ve Drone Hizmetleri Tic. Ltd. Şti.',
-  logo: '/brand/fubay-logo.jpg', // LinkedIn'den alınan orijinal logo (200px, beyaz zemin). Sitede SVG yeniden çizimi kullanılıyor.
+  legalName: 'Fubay Mühendislik ve İnşaat',
+  legalFull: 'Fubay Mühendislik ve İnşaat Tic. Ltd. Şti.',
+  logo: '/brand/fubay-logo-full.jpg', // Kurumsal logo (beyaz zemin). Sitede SVG yeniden çizimi kullanılıyor.
   linkedin: 'https://tr.linkedin.com/company/fubay-harita-m%C3%BChendislik-ve-drone-hizmetleri-tic-ltd-%C5%9Fti',
   address,
   addressLines: ['Çamlık, Efes Sk. Gürsoy İş Merkezi', '33-35 Kat:2 D:5', '34885 Çekmeköy / İstanbul'],
@@ -45,10 +45,11 @@ export const company = {
   // Çekmeköy ilçe merkezi civarı yaklaşık koordinat — ofisin tam konumu için güncelleyin
   coords: { lat: 41.0336, lng: 29.1858, label: '41°02′01″ K · 29°11′09″ D' },
   directionsHref: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`,
+  instagram: 'https://www.instagram.com/fubayharita/',
   hours: 'Pzt – Cmt · 08:30 – 18:30',
 }
 
-export type IconName = 'ScanLine' | 'Boxes' | 'Route' | 'Zap'
+export type IconName = 'ScanLine' | 'Boxes' | 'Route' | 'Zap' | 'Map' | 'Mountain'
 
 /** Harita bölümü LiDAR & nokta bulutu odaklıdır. */
 export const surveyServices: {
@@ -56,10 +57,12 @@ export const surveyServices: {
   title: string
   text: string
 }[] = [
-  { icon: 'ScanLine', title: 'LiDAR tarama', text: 'İHA ile hızlı ve yoğun lazer ölçümü.' },
+  { icon: 'ScanLine', title: 'LiDAR tarama', text: 'RTK’lı İHA ile yoğun lazer ölçümü (DJI M350 + L1).' },
   { icon: 'Boxes', title: 'Nokta bulutu', text: 'Temizleme, sınıflandırma, kesit ve hacim.' },
   { icon: 'Route', title: 'Halihazır harita', text: 'Yol koridoru ve orman arazilerinde LiDAR ile.' },
   { icon: 'Zap', title: 'Enerji hattı analizi', text: 'İletken ve direk mesafe kontrolü.' },
+  { icon: 'Map', title: '2D klasik plankote', text: 'Kotlu, ölçekli plankote paftaları.' },
+  { icon: 'Mountain', title: 'Hafriyat & kübaj', text: 'Hafriyat ölçümü ve hacim hesabı.' },
 ]
 
 export type Stat = { value: number; label: string; prefix?: string; suffix?: string; decimals?: number }
@@ -100,57 +103,81 @@ export const lidarProjects = [
   },
 ]
 
-/** LinkedIn D-400 paylaşımından saha fotoğrafları */
+/** Sahadan fotoğraflar — firmanın LinkedIn ve Instagram (@fubayharita) paylaşımlarından */
 export const fieldPhotos = [
-  { src: '/images/harita/d400-gnss.jpg', caption: 'GNSS sabit nokta' },
-  { src: '/images/harita/d400-ucus-rotasi.jpg', caption: 'Otonom uçuş rotası' },
-  { src: '/images/harita/d400-manavgat.jpg', caption: 'Manavgat geçişi' },
-  { src: '/images/harita/d400-manavgat-nehri.jpg', caption: 'Manavgat Nehri' },
+  { src: '/images/harita/ig-enerji-hatti-lidar.jpg', caption: 'Enerji hattı · LiDAR nokta bulutu' },
+  { src: '/images/harita/ig-polonezkoy-orman-lidar.jpg', caption: 'Polonezköy · ormanda ağaç tespiti' },
+  { src: '/images/harita/ig-canakkale-lidar.jpg', caption: 'Çanakkale · LiDAR verisi' },
+  { src: '/images/harita/ig-barinak-lidar.jpg', caption: 'Hayvan barınağı alanı · M350 + L1' },
+  { src: '/images/harita/ig-360ha-ucus.jpg', caption: '360 ha · fotogrametri & LiDAR' },
+  { src: '/images/harita/ig-polonezkoy-saha.jpg', caption: 'Polonezköy · saha kurulumu' },
+  { src: '/images/harita/d400-gnss.jpg', caption: 'D-400 · GNSS sabit nokta' },
+  { src: '/images/harita/d400-ucus-rotasi.jpg', caption: 'D-400 · otonom uçuş rotası' },
 ]
 
+/** Instagram öne çıkanlarındaki çalışma bölgeleri */
+export const workRegions = ['Nevşehir', 'Antalya', 'Aydın', 'Erzurum', 'Diyarbakır', 'Tekirdağ', 'İstanbul', 'Sinop', 'Balıkesir', 'Çanakkale']
+
+/** İnşaat hizmetleri */
+export type BuildIcon = 'Route' | 'Trees' | 'BrickWall' | 'Footprints'
+// Görseller: Unsplash (ücretsiz lisans) — kendi saha fotoğraflarınızla değiştirebilirsiniz. Kaynaklar: IMAGE-CREDITS.md
+export const buildServices: { icon: BuildIcon; title: string; text: string; pattern: 'road' | 'green' | 'paver' | 'curb'; src?: string; pos?: string }[] = [
+  { icon: 'Route', title: 'Yol yapımı', text: 'Kazı, dolgu, temel ve asfalt.', pattern: 'road', src: '/images/insaat/hizmet-yol.jpg' },
+  { icon: 'Trees', title: 'Çevre düzenleme', text: 'Peyzaj, yeşil alan ve saha düzenlemesi.', pattern: 'green', src: '/images/insaat/hizmet-cevre.jpg' },
+  { icon: 'BrickWall', title: 'Parke taşı döşeme', text: 'Kum yatağı, döşeme ve sıkıştırma.', pattern: 'paver', src: '/images/insaat/hizmet-parke.jpg' },
+  { icon: 'Footprints', title: 'Kaldırım & bordür', text: 'Bordür dizimi ve yaya kaldırımı.', pattern: 'curb', src: '/images/insaat/hizmet-kaldirim.jpg', pos: '50% 88%' },
+]
+
+/** Sahadaki iş akışı — yol, parke ve kaldırım işlerinde ortak */
 export const phases = [
   {
     no: '01',
     title: 'Kazı',
-    text: 'Güzergah boyunca yarma ve kazı işleri; harita verisiyle senkron makine kontrolü ile doğru kotlarda.',
-    specs: ['Ekskavatör & dozer filosu', 'GNSS makine kontrolü', 'm³ bazlı hakediş'],
-    media: 'Kazı sahası — ekskavatör çalışma fotoğrafı',
+    text: 'Harita verisiyle doğru kotlarda kazı ve altyapı hazırlığı.',
+    specs: ['GNSS makine kontrolü', 'Altyapı & drenaj'],
+    media: 'Kazı sahası — ekskavatör',
+    src: '/images/insaat/asama-kazi.jpg',
   },
   {
     no: '02',
     title: 'Dolgu',
-    text: 'Seçme malzeme ile katmanlı dolgu, her katmanda sıkıştırma ve plaka yükleme kontrolleri.',
-    specs: ['%98 Proctor sıkılık', '30 cm katman', 'Saha laboratuvarı'],
-    media: 'Silindir ile sıkıştırma — dolgu katmanı',
+    text: 'Katmanlı dolgu ve her katmanda sıkıştırma.',
+    specs: ['Seçme malzeme', 'Sıkılık kontrolü'],
+    media: 'Silindir ile sıkıştırma',
+    src: '/images/insaat/asama-dolgu.jpg',
   },
   {
     no: '03',
-    title: 'Serim',
-    text: 'Alt temel ve plent-miks temel serimi; greyder ve finişer ile milimetrik eğim ve düzlük.',
-    specs: ['PMT & alt temel', 'Lazer kontrollü greyder', 'Eğim ±%0,1'],
-    media: 'Greyder ile temel serimi',
+    title: 'Bordür & temel',
+    text: 'Bordür dizimi, alt temel ve kum yatağı.',
+    specs: ['Bordür dizimi', 'Alt temel / kum yatağı'],
+    media: 'Yeni bordür taşları — sahaya sevk öncesi',
+    src: '/images/insaat/asama-bordur.jpg',
   },
   {
     no: '04',
-    title: 'Asfaltlama',
-    text: 'Bitümlü sıcak karışım serimi, silindirleme ve yatay işaretleme ile trafiğe hazır yüzey.',
-    specs: ['Binder & aşınma', '160 °C serim', 'Yatay işaretleme'],
-    media: 'Finişer ile asfalt serimi',
+    title: 'Kaplama',
+    text: 'Asfalt serimi veya parke taşı döşeme, ardından çevre düzenleme.',
+    specs: ['Asfalt / parke taşı', 'Peyzaj & son düzenleme'],
+    media: 'Asfalt silindiri',
+    src: '/images/insaat/asama-kaplama.jpg',
   },
 ]
 
-export const projects = [
-  { title: 'Bölünmüş Yol Yapımı', place: 'Ankara', km: '14,2 km', type: 'Yol', year: '2025' },
-  { title: 'Köy Yolları Asfaltlama', place: 'Konya', km: '38 km', type: 'Asfalt', year: '2025' },
-  { title: 'Kanalizasyon & Yağmur Suyu', place: 'Kırıkkale', km: '9,6 km', type: 'Altyapı', year: '2024' },
-  { title: 'OSB İç Yolları', place: 'Eskişehir', km: '6,8 km', type: 'Yol', year: '2024' },
-  { title: 'Sathi Kaplama Yenileme', place: 'Çankırı', km: '22 km', type: 'Asfalt', year: '2023' },
+/** Uygulama alanları — gerçek proje fotoğrafları geldikçe src ekleyin */
+export const workAreas = [
+  { title: 'Yol & asfalt', type: 'Yol', src: '/images/insaat/alan-yol.jpg' as string | undefined, pos: undefined as string | undefined },
+  { title: 'Parke taşı döşeme', type: 'Parke', src: '/images/insaat/alan-parke.jpg' as string | undefined, pos: '55% 100%' },
+  { title: 'Kaldırım & bordür', type: 'Kaldırım', src: '/images/insaat/alan-kaldirim.jpg' as string | undefined, pos: '68% 50%' },
+  { title: 'Çevre düzenleme', type: 'Peyzaj', src: '/images/insaat/alan-peyzaj.jpg' as string | undefined, pos: undefined as string | undefined },
+  { title: 'Altyapı', type: 'Altyapı', src: '/images/insaat/alan-altyapi.jpg' as string | undefined, pos: undefined as string | undefined },
 ]
 
+// Örnek değerler — gerçek rakamlarla güncelleyin
 export const constructionStats: Stat[] = [
-  { value: 410, suffix: ' km', label: 'Tamamlanan yol' },
-  { value: 860, suffix: 'K ton', label: 'Serilen asfalt' },
-  { value: 2.1, decimals: 1, suffix: 'M m³', label: 'Kazı & dolgu' },
+  { value: 410, suffix: ' km', label: 'Yol' },
+  { value: 120, suffix: 'K m²', label: 'Parke & kaldırım' },
+  { value: 60, suffix: '+', label: 'Çevre düzenleme' },
 ]
 
 export const aboutStats: Stat[] = [

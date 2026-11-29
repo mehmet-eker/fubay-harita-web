@@ -49,8 +49,8 @@ export default function HomeHero() {
             { w: 'Ölçüyoruz.', c: 'text-cyan' },
             { w: 'İnşa ediyoruz.', c: 'text-amber' },
           ].map(({ w, c }, i) => (
-            <span key={w} className="block overflow-hidden pb-[0.06em]">
-              <motion.span className={`block ${c}`} initial={{ y: '105%' }} animate={{ y: 0 }} transition={{ duration: 1.1, delay: 0.5 + i * 0.12, ease }}>
+            <span key={w} className="-mb-[0.28em] -mt-[0.2em] block overflow-hidden pb-[0.28em] pt-[0.2em]">
+              <motion.span className={`block ${c}`} initial={{ y: '150%' }} animate={{ y: 0 }} transition={{ duration: 1.1, delay: 0.5 + i * 0.12, ease }}>
                 {w}
               </motion.span>
             </span>
@@ -64,8 +64,8 @@ export default function HomeHero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.95, duration: 0.8 }}
           >
-            FUBAY; İHA LiDAR tarama, nokta bulutu ve DTM/DSM üretiminden yol yapımı, altyapı ve asfaltlamaya kadar
-            projeyi <span className="text-bone">ilk ölçümden son kat asfalta</span> tek ekip ve tek veri zinciriyle yönetir.
+            FUBAY; LiDAR, nokta bulutu ve ortofotodan yol yapımı, çevre düzenleme, parke taşı ve kaldırım işlerine kadar
+            projeyi <span className="text-bone">ilk ölçümden son taşa</span> tek ekip ve tek veri zinciriyle yönetir.
           </motion.p>
 
           <motion.div

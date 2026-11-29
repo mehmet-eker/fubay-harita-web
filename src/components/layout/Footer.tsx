@@ -46,6 +46,7 @@ export default function Footer() {
               </li>
               <li>
                 <a href={company.linkedin} target="_blank" rel="noreferrer" className="transition-colors hover:text-accent">LinkedIn</a>
+                <a href={company.instagram} target="_blank" rel="noreferrer" className="ml-4 transition-colors hover:text-accent">Instagram</a>
               </li>
               <li className="pt-2 leading-relaxed text-mute">
                 <a href={company.directionsHref} target="_blank" rel="noreferrer" className="transition-colors hover:text-accent">
