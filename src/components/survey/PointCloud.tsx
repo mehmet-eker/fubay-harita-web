@@ -53,7 +53,7 @@ export default function PointCloud({ className = '', count = 9000, zoom = 0.62, 
     let sweepX = -1.2
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
       w = canvas.clientWidth
       h = canvas.clientHeight
       canvas.width = w * dpr
@@ -61,33 +61,64 @@ export default function PointCloud({ className = '', count = 9000, zoom = 0.62, 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     }
 
+    // Performans: renk yalnızca yüksekliğe bağlı → noktaları bir kez renk kovalarına ayır,
+    // her karede kova başına tek fillStyle ata (16K ayrı renk ataması yerine ~12).
+    const BUCKETS = 12
+    const buckets: P[][] = Array.from({ length: BUCKETS }, () => [])
+    for (const p of pts) {
+      const t = Math.max(0, Math.min(1, (p.h + 0.05) / 0.38))
+      buckets[Math.min(BUCKETS - 1, Math.floor(t * BUCKETS))].push(p)
+    }
+    const palette = (light: boolean) =>
+      buckets.map((_, i) => {
+        const t = (i + 0.5) / BUCKETS
+        // koyu mod: koyu mavi → elektrik cyan · açık mod: lacivert → koyu cyan
+        const r = light ? Math.round(30 + (8 - 30) * t) : Math.round(37 + (34 - 37) * t)
+        const g = light ? Math.round(58 + (120 - 58) * t) : Math.round(99 + (211 - 99) * t)
+        const b = light ? Math.round(138 + (150 - 138) * t) : Math.round(235 + (238 - 235) * t)
+        return `rgba(${r},${g},${b},${(light ? 0.5 : 0.35) + t * (light ? 0.45 : 0.6)})`
+      })
+    const palettes = { dark: palette(false), light: palette(true) }
+    const hits: number[] = []
+
     const draw = () => {
       ctx.clearRect(0, 0, w, h)
-      // açık zeminde (açık mod, force-dark dışı) süpürme rengi koyu olmalı
       const light = document.documentElement.dataset.theme === 'light'
-      const hitColor = light ? 'rgba(8,51,68,0.9)' : 'rgba(236,254,255,0.95)'
+      const colors = light ? palettes.light : palettes.dark
       const s = Math.min(w, h) * zoom
       const cos = Math.cos(angle)
       const sin = Math.sin(angle)
       const ct = Math.cos(tilt)
       const st = Math.sin(tilt)
-      for (const p of pts) {
-        const rx = p.x * cos - p.z * sin
-        const rz = p.x * sin + p.z * cos
-        const ry = p.y * ct - rz * st
-        const depth = p.y * st + rz * ct + 3
-        const k = 3 / depth
-        const sx = w / 2 + rx * s * k
-        const sy = h / 2 - ry * s * k + h * 0.05
-        const t = Math.max(0, Math.min(1, (p.h + 0.05) / 0.38))
-        // koyu mod: koyu mavi → elektrik cyan · açık mod: lacivert → koyu cyan (açık zeminde okunur)
-        const r = light ? Math.round(30 + (8 - 30) * t) : Math.round(37 + (34 - 37) * t)
-        const g = light ? Math.round(58 + (120 - 58) * t) : Math.round(99 + (211 - 99) * t)
-        const b = light ? Math.round(138 + (150 - 138) * t) : Math.round(235 + (238 - 235) * t)
-        const hit = sweep && Math.abs(p.x - sweepX) < 0.035
-        ctx.fillStyle = hit ? hitColor : `rgba(${r},${g},${b},${(light ? 0.5 : 0.35) + t * (light ? 0.45 : 0.6)})`
-        const size = (hit ? 1.9 : light ? 1.5 : 1.1) * k
-        ctx.fillRect(sx, sy, size, size)
+      const base = light ? 1.5 : 1.1
+      const cx = w / 2
+      const cy = h / 2 + h * 0.05
+      hits.length = 0
+      for (let bi = 0; bi < BUCKETS; bi++) {
+        ctx.fillStyle = colors[bi]
+        const list = buckets[bi]
+        for (let i = 0; i < list.length; i++) {
+          const p = list[i]
+          const rx = p.x * cos - p.z * sin
+          const rz = p.x * sin + p.z * cos
+          const k = 3 / (p.y * st + rz * ct + 3)
+          const sx = cx + rx * s * k
+          const sy = cy - (p.y * ct - rz * st) * s * k
+          if (sweep && Math.abs(p.x - sweepX) < 0.035) {
+            hits.push(sx, sy, k)
+            continue
+          }
+          const size = base * k
+          ctx.fillRect(sx, sy, size, size)
+        }
+      }
+      // LiDAR süpürmesi: parlak noktalar en üstte, tek renkle
+      if (hits.length) {
+        ctx.fillStyle = light ? 'rgba(8,51,68,0.9)' : 'rgba(236,254,255,0.95)'
+        for (let i = 0; i < hits.length; i += 3) {
+          const size = 1.9 * hits[i + 2]
+          ctx.fillRect(hits[i], hits[i + 1], size, size)
+        }
       }
     }
 

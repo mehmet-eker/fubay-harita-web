@@ -201,7 +201,7 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 @keyframes road-dash { to { stroke-dashoffset: -80; } }
-@keyframes scan-y { 0% { top: -2%; } 100% { top: 102%; } }
+@keyframes scan-y { 0% { transform: translateY(-2%); } 100% { transform: translateY(102%); } }
 @keyframes marquee { to { transform: translateX(-50%); } }
 @keyframes blink { 50% { opacity: 0; } }
 

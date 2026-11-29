@@ -9,8 +9,12 @@ export function LenisProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     // Hareket azaltma tercihi olan kullanıcılarda native scroll kullan
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    // Dokunmatik cihazlarda (telefon/tablet) tarayıcının kendi kaydırması zaten akıcı;
+    // Lenis orada programatik/native kaydırmayla çakışabildiği için sadece masaüstünde aç.
+    if (window.matchMedia('(pointer: coarse)').matches) return
 
-    const instance = new Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4) })
+    // lerp: her karede hedefe %10 yaklaş — sabit süreli easing'e göre daha akıcı ve tepkili
+    const instance = new Lenis({ lerp: 0.1, wheelMultiplier: 1, smoothWheel: true })
     setLenis(instance)
 
     let raf = 0

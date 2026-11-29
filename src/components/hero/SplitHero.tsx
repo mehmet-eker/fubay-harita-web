@@ -34,8 +34,11 @@ function SurveyVisual() {
         ))}
       </svg>
       {/* Lazer tarama çizgisi */}
-      <div className="anim-scan-y absolute inset-x-0 h-px bg-accent glow-accent">
-        <span className="absolute -top-5 right-4 font-mono text-[10px] tracking-[0.2em] text-accent">LIDAR · SCAN</span>
+      {/* transform ile hareket eder (top değil) → her karede yeniden yerleşim hesabı yok */}
+      <div className="anim-scan-y pointer-events-none absolute inset-0 will-change-transform">
+        <div className="absolute inset-x-0 top-0 h-px bg-accent glow-accent">
+          <span className="absolute -top-5 right-4 font-mono text-[10px] tracking-[0.2em] text-accent">LIDAR · SCAN</span>
+        </div>
       </div>
       <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-ink/30" />
     </div>

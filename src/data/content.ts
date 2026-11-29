@@ -86,7 +86,8 @@ export const lidarProjects = [
     metric: '~100 km',
     metricLabel: 'güzergâh',
     text: 'Yol koridoru boyunca LiDAR ile mevcut durum haritası.',
-    media: 'D-400 LiDAR nokta bulutu görüntüsü (LinkedIn paylaşımındaki görseller)',
+    media: 'İHA, D-400 karayolu kenarında — Serik–Alanya',
+    image: '/images/harita/d400-drone.jpg' as string | undefined,
   },
   {
     place: 'Nevşehir',
@@ -94,8 +95,17 @@ export const lidarProjects = [
     metric: '16 km',
     metricLabel: 'uçuş mesafesi',
     text: 'Nokta bulutu, DTM ve DSM üretimi.',
-    media: 'Nevşehir LiDAR uçuş videosu',
+    media: 'Nevşehir LiDAR uçuşu — nokta bulutu',
+    image: undefined as string | undefined, // LinkedIn paylaşımı video; fotoğraf eklenirse buraya
   },
+]
+
+/** LinkedIn D-400 paylaşımından saha fotoğrafları */
+export const fieldPhotos = [
+  { src: '/images/harita/d400-gnss.jpg', caption: 'GNSS sabit nokta' },
+  { src: '/images/harita/d400-ucus-rotasi.jpg', caption: 'Otonom uçuş rotası' },
+  { src: '/images/harita/d400-manavgat.jpg', caption: 'Manavgat geçişi' },
+  { src: '/images/harita/d400-manavgat-nehri.jpg', caption: 'Manavgat Nehri' },
 ]
 
 export const phases = [

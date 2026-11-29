@@ -51,6 +51,11 @@ function TerrainCanvas({ mode, tilt }: { mode: Mode; tilt: number }) {
     const canvas = ref.current!
     const ctx = canvas.getContext('2d')!
     const { dtm, extra } = buildGrids()
+    const px = new Float32Array(N * N)
+    const py = new Float32Array(N * N)
+    const GB = 8
+    const groundPaths: Path2D[] = new Array(GB + 1)
+    let objPath = new Path2D()
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let w = 0
     let h = 0
@@ -59,7 +64,7 @@ function TerrainCanvas({ mode, tilt }: { mode: Mode; tilt: number }) {
     let visible = false
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
       w = canvas.clientWidth
       h = canvas.clientHeight
       canvas.width = w * dpr
@@ -91,40 +96,47 @@ function TerrainCanvas({ mode, tilt }: { mode: Mode; tilt: number }) {
       const ct = Math.cos(st0.tilt)
       const st = Math.sin(st0.tilt)
       const H = (i: number, j: number) => (dtm[i * N + j] + extra[i * N + j] * st0.mix) * 1.4
-      const pts: (readonly [number, number])[] = new Array(N * N)
+      // Projeksiyonları düz dizide tut (her karede yeni dizi/tuple oluşturma)
       for (let i = 0; i < N; i++)
-        for (let j = 0; j < N; j++) pts[i * N + j] = project((i / (N - 1)) * 2 - 1, H(i, j), (j / (N - 1)) * 2 - 1, cos, sin, ct, st, s)
+        for (let j = 0; j < N; j++) {
+          const [x, y] = project((i / (N - 1)) * 2 - 1, H(i, j), (j / (N - 1)) * 2 - 1, cos, sin, ct, st, s)
+          px[i * N + j] = x
+          py[i * N + j] = y
+        }
+      const pts = { length: N * N, get: (k: number) => [px[k], py[k]] as const }
 
       ctx.lineWidth = 1
       const wire = 1 - st0.contour * 0.75
-      // tel kafes (wireframe) — yüksekliğe göre renk
+      // Performans: kenarları yüksekliğe göre RENK KOVALARINA topla, kova başına tek stroke()
+      // (≈6000 ayrı stroke yerine ≈9)
+      for (let b = 0; b <= GB; b++) groundPaths[b] = new Path2D()
+      objPath = new Path2D()
       for (let i = 0; i < N; i++) {
         for (let j = 0; j < N; j++) {
-          const v = H(i, j) / 0.75
-          const isObj = extra[i * N + j] * st0.mix > 0.01
-          const alpha = (0.18 + Math.min(1, v) * 0.5) * wire
-          ctx.strokeStyle = isObj
-            ? light
-              ? `rgba(5,150,105,${alpha + 0.25})`
-              : `rgba(52,211,153,${alpha + 0.15})`
-            : light
-              ? `rgba(${Math.round(30 - v * 22)},${Math.round(64 + v * 60)},${Math.round(140 + v * 20)},${alpha + 0.2})`
-              : `rgba(56,${Math.round(150 + v * 60)},${Math.round(230 + v * 8)},${alpha})`
-          const p = pts[i * N + j]
-          ctx.beginPath()
+          const k = i * N + j
+          const isObj = extra[k] * st0.mix > 0.01
+          const v = Math.min(1, H(i, j) / 0.75)
+          const path = isObj ? objPath : groundPaths[Math.round(Math.max(0, v) * GB)]
           if (i < N - 1) {
-            ctx.moveTo(p[0], p[1])
-            const q = pts[(i + 1) * N + j]
-            ctx.lineTo(q[0], q[1])
+            path.moveTo(px[k], py[k])
+            path.lineTo(px[k + N], py[k + N])
           }
           if (j < N - 1) {
-            ctx.moveTo(p[0], p[1])
-            const q = pts[i * N + j + 1]
-            ctx.lineTo(q[0], q[1])
+            path.moveTo(px[k], py[k])
+            path.lineTo(px[k + 1], py[k + 1])
           }
-          ctx.stroke()
         }
       }
+      for (let b = 0; b <= GB; b++) {
+        const v = b / GB
+        const alpha = (0.18 + v * 0.5) * wire
+        ctx.strokeStyle = light
+          ? `rgba(${Math.round(30 - v * 22)},${Math.round(64 + v * 60)},${Math.round(140 + v * 20)},${alpha + 0.2})`
+          : `rgba(56,${Math.round(150 + v * 60)},${Math.round(230 + v * 8)},${alpha})`
+        ctx.stroke(groundPaths[b])
+      }
+      ctx.strokeStyle = light ? `rgba(5,150,105,${0.55 * wire + 0.2})` : `rgba(52,211,153,${0.5 * wire + 0.15})`
+      ctx.stroke(objPath)
 
       // kontur çizgileri: eş yükselti seviyelerini geçen kenarlar
       if (st0.contour > 0.02) {
@@ -146,7 +158,7 @@ function TerrainCanvas({ mode, tilt }: { mode: Mode; tilt: number }) {
                 : light
                   ? `rgba(17,20,24,${0.7 * st0.contour})`
                   : `rgba(235,232,226,${0.75 * st0.contour})`
-              const p = pts[i * N + j]
+              const p = pts.get(i * N + j)
               ctx.fillRect(p[0] - 0.9, p[1] - 0.9, major(lv) ? 2.4 : 1.8, major(lv) ? 2.4 : 1.8)
             }
           }
