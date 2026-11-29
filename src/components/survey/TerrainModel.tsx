@@ -27,6 +27,7 @@ function TerrainCanvas({ mode, tilt }: { mode: Mode; tilt: number }) {
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
+      if (w && canvas.clientWidth === w && Math.abs(canvas.clientHeight - h) < 2) return
       w = canvas.clientWidth
       h = canvas.clientHeight
       canvas.width = w * dpr

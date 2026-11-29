@@ -1,6 +1,7 @@
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
 import { constructionStats, sectors } from '../../data/content'
+import { isTouch } from '../../lib/device'
 import Counter from '../ui/Counter'
 import MediaPlaceholder from '../ui/MediaPlaceholder'
 
@@ -23,7 +24,7 @@ export default function ConstructionHero() {
         </defs>
         <path d="M770 380 L830 380 L1500 900 L100 900 Z" fill="url(#c-road)" />
         <path d="M770 380 L100 900 M830 380 L1500 900" stroke="currentColor" strokeWidth="2" className="text-bone/30" />
-        <motion.path d="M800 380 L800 900" stroke="#F97316" strokeWidth="8" strokeDasharray="44 36" style={{ strokeDashoffset: dash }} />
+        <motion.path d="M800 380 L800 900" stroke="#F97316" strokeWidth="8" strokeDasharray="44 36" style={isTouch ? undefined : { strokeDashoffset: dash }} />
         <line x1="0" y1="380" x2="1600" y2="380" stroke="currentColor" className="text-bone/10" />
       </svg>
       <div className="absolute inset-0 bg-lanes opacity-70" />
@@ -61,7 +62,7 @@ export default function ConstructionHero() {
         </div>
 
         <motion.div
-          style={{ y: mediaY }}
+          style={isTouch ? undefined : { y: mediaY }}
           className="md:col-span-4 md:col-start-9 md:mt-24"
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -75,7 +76,7 @@ export default function ConstructionHero() {
         </motion.div>
       </div>
 
-      <div className="relative border-t border-line bg-ink/70 backdrop-blur">
+      <div className="relative border-t border-line bg-ink/90 md:bg-ink/70 md:backdrop-blur">
         <div className="mx-auto grid max-w-[1600px] grid-cols-3">
           {constructionStats.map((s, i) => (
             <div key={s.label} className={`px-4 py-7 md:px-8 md:py-10 ${i ? 'border-l border-line' : ''}`}>

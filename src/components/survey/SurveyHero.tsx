@@ -1,6 +1,7 @@
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowDown } from 'lucide-react'
 import { useRef, useState } from 'react'
+import { isTouch } from '../../lib/device'
 import PointCloud from './PointCloud'
 
 export default function SurveyHero() {
@@ -19,7 +20,7 @@ export default function SurveyHero() {
       {/* Canlı nokta bulutu — LiDAR süpürmesiyle
           GÖRSEL: Gerçek bir LiDAR nokta bulutu videosu (ör. Nevşehir uçuşu) buraya konabilir */}
       <motion.div
-        style={{ y }}
+        style={isTouch ? undefined : { y }}
         className="absolute inset-0 top-16 md:[mask-image:linear-gradient(to_right,transparent_8%,black_42%)]"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -29,7 +30,7 @@ export default function SurveyHero() {
       </motion.div>
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent md:bg-gradient-to-r md:from-ink/70 md:via-transparent md:to-transparent" />
 
-      <motion.div style={{ opacity: fade }} className="pointer-events-none relative mx-auto grid w-full max-w-[1600px] gap-12 px-4 md:grid-cols-12 md:px-8">
+      <motion.div style={isTouch ? undefined : { opacity: fade }} className="pointer-events-none relative mx-auto grid w-full max-w-[1600px] gap-12 px-4 md:grid-cols-12 md:px-8">
         <div className="pointer-events-auto md:col-span-8">
           <motion.p className="eyebrow flex flex-wrap items-center gap-3" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}>
             <span className="border border-accent bg-accent/10 px-2.5 py-1 font-semibold text-accent">01 / LİDAR & NOKTA BULUTU</span>

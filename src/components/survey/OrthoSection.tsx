@@ -65,9 +65,13 @@ export default function OrthoSection() {
                 ))}
               </div>
               {/* Drone */}
-              <motion.div className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-1/2" style={{ left, top }}>
-                <span className="absolute left-1/2 top-1/2 h-20 w-24 -translate-x-1/2 -translate-y-1/2 border border-accent/70 bg-accent/10" />
-                <span className="relative block h-3 w-3 rotate-45 bg-accent glow-accent" />
+              {/* Drone — görüş alanı karesi bir karonun boyutunda; her ekranda karolarla birlikte ölçeklenir */}
+              <motion.div
+                className="pointer-events-none absolute z-10 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center"
+                style={{ left, top, width: `${100 / COLS}%`, height: `${100 / ROWS}%` }}
+              >
+                <span className="absolute -inset-[12%] border border-accent/70 bg-accent/10" />
+                <span className="relative block h-2 w-2 rotate-45 bg-accent glow-accent md:h-3 md:w-3" />
               </motion.div>
               <div className="absolute bottom-3 left-3 flex gap-4 bg-ink/85 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.14em] backdrop-blur">
                 <span>

@@ -2,6 +2,7 @@ import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue 
 import { Check } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { phases } from '../../data/content'
+import { isTouch } from '../../lib/device'
 import MediaPlaceholder from '../ui/MediaPlaceholder'
 
 const ROAD = 'M100 0 C 170 110, 30 230, 100 340 S 170 560, 100 670 S 30 880, 100 1000'
@@ -84,7 +85,7 @@ function PhaseCard({ phase, index }: { phase: (typeof phases)[number]; index: nu
   return (
     <article ref={ref} className="relative flex min-h-[90svh] items-center py-16">
       <motion.span
-        style={{ y: numY }}
+        style={isTouch ? undefined : { y: numY }}
         className={`text-outline pointer-events-none absolute top-1/2 -translate-y-1/2 select-none font-display text-[clamp(8rem,22vw,22rem)] font-extrabold leading-none tracking-[-0.06em] ${
           flip ? 'left-0' : 'right-0'
         }`}
@@ -94,12 +95,12 @@ function PhaseCard({ phase, index }: { phase: (typeof phases)[number]; index: nu
       </motion.span>
 
       <div className={`relative grid w-full items-center gap-10 lg:grid-cols-2 ${flip ? 'lg:[&>*:first-child]:order-2' : ''}`}>
-        <motion.div style={{ y: mediaY }}>
+        <motion.div style={isTouch ? undefined : { y: mediaY }}>
           {/* GÖRSEL: {phase.media} — src="/images/insaat/phase-0X.jpg" */}
           <MediaPlaceholder ratio="4/3" label={phase.media} src={phase.src} tone="warm" className="border border-line" />
         </motion.div>
 
-        <motion.div style={{ y: textY }}>
+        <motion.div style={isTouch ? undefined : { y: textY }}>
           <p className="font-mono text-xs tracking-[0.16em] text-accent">AŞAMA {phase.no}</p>
           <h3 className="mt-3 font-display text-5xl font-extrabold tracking-[-0.04em] md:text-7xl">{phase.title}</h3>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-mute">{phase.text}</p>

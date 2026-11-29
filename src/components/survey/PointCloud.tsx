@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { buildScene, PALETTE_SIZE, scenePalette } from '../../lib/pointcloud'
+import { isTouch } from '../../lib/device'
 
 /** Basit yumuşak arazi (küçük kartlar için) */
 function buildTerrain(n: number) {
@@ -100,8 +101,11 @@ export default function PointCloud({ className = '', count = 9000, zoom = 0.62, 
     let buf = new Uint32Array(0)
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 1.5)
-      W = Math.max(1, Math.round(canvas.clientWidth * dpr))
-      H = Math.max(1, Math.round(canvas.clientHeight * dpr))
+      const nW = Math.max(1, Math.round(canvas.clientWidth * dpr))
+      const nH = Math.max(1, Math.round(canvas.clientHeight * dpr))
+      if (img && nW === W && Math.abs(nH - H) < 2) return // değişmediyse tamponu yeniden kurma
+      W = nW
+      H = nH
       canvas.width = W
       canvas.height = H
       img = ctx.createImageData(W, H)
@@ -175,12 +179,22 @@ export default function PointCloud({ className = '', count = 9000, zoom = 0.62, 
       ctx.putImageData(img, 0, 0)
     }
 
+    // Telefonda: kaydırma sırasında çizimi duraklat, aksi halde 30 fps — kaydırma akıcı kalsın
+    let lastScroll = 0
+    let odd = false
+    const onScroll = () => {
+      lastScroll = performance.now()
+    }
     const loop = () => {
-      angle += scene ? 0.0011 : 0.0016
+      if (visible) raf = requestAnimationFrame(loop)
+      if (isTouch) {
+        odd = !odd
+        if (odd || performance.now() - lastScroll < 180) return
+      }
+      angle += (scene ? 0.0011 : 0.0016) * (isTouch ? 2 : 1)
       sweepX = sweepX > extentX ? -extentX : sweepX + (scene ? 0.007 : 0.006)
       tilt += (targetTilt - tilt) * 0.05
       draw()
-      if (visible) raf = requestAnimationFrame(loop)
     }
 
     const io = new IntersectionObserver(([e]) => {
@@ -198,11 +212,13 @@ export default function PointCloud({ className = '', count = 9000, zoom = 0.62, 
     draw()
     io.observe(canvas)
     window.addEventListener('resize', resize)
+    if (isTouch) window.addEventListener('scroll', onScroll, { passive: true })
     canvas.addEventListener('pointermove', onMove)
     return () => {
       cancelAnimationFrame(raf)
       io.disconnect()
       window.removeEventListener('resize', resize)
+      window.removeEventListener('scroll', onScroll)
       canvas.removeEventListener('pointermove', onMove)
     }
   }, [count, zoom, sweep, variant, offsetY, offsetX])

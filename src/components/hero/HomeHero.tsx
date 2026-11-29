@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { aboutStats, company } from '../../data/content'
 import { useScrollTo } from '../../lib/lenis'
+import { isTouch } from '../../lib/device'
 import TopoLines from '../survey/TopoLines'
 import Counter from '../ui/Counter'
 
@@ -28,7 +29,7 @@ export default function HomeHero() {
   return (
     <section ref={ref} className="relative flex min-h-[100svh] flex-col overflow-hidden pt-24 md:pt-28">
       {/* Arka plan: solda harita (cyan topo), sağda inşaat (şerit dokusu) — iki sektöre ince bir gönderme */}
-      <motion.div style={{ y: bgY }} className="absolute inset-0">
+      <motion.div style={isTouch ? undefined : { y: bgY }} className="absolute inset-0">
         <div className="absolute inset-y-0 left-0 w-1/2 opacity-60 [mask-image:linear-gradient(to_right,black,transparent)]">
           <TopoLines progress={draw} className="h-full w-full [&_path]:!stroke-[rgb(56_189_248/0.35)]" dense={false} labels={false} />
         </div>
@@ -36,7 +37,7 @@ export default function HomeHero() {
       </motion.div>
       <div className="absolute inset-0 bg-grid opacity-50 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
 
-      <motion.div style={{ y: contentY }} className="relative mx-auto flex w-full max-w-[1600px] flex-1 flex-col justify-center px-4 py-12 md:px-8">
+      <motion.div style={isTouch ? undefined : { y: contentY }} className="relative mx-auto flex w-full max-w-[1600px] flex-1 flex-col justify-center px-4 py-12 md:px-8">
         <motion.p className="eyebrow flex flex-wrap items-center gap-3" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}>
           <span className="text-accent">●</span>
           {company.legalName}

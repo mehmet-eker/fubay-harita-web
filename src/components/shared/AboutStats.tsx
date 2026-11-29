@@ -1,6 +1,7 @@
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
 import { aboutStats, workRegions } from '../../data/content'
+import { isTouch } from '../../lib/device'
 import Counter from '../ui/Counter'
 
 const words = ['LiDAR', 'Nokta Bulutu', 'Ortofoto', 'Yol Yapımı', 'Çevre Düzenleme', 'Parke Taşı', 'Kaldırım & Bordür']
@@ -14,7 +15,7 @@ export default function AboutStats() {
   return (
     <section ref={ref} id="hakkimizda" className="relative overflow-hidden border-t border-line py-24 md:py-36">
       {/* Scroll ile kayan sektör bandı */}
-      <motion.div style={{ x }} className="mb-20 flex whitespace-nowrap font-display text-[clamp(3rem,8vw,8rem)] font-extrabold leading-none tracking-[-0.04em] md:mb-28">
+      <motion.div style={isTouch ? undefined : { x }} className={`mb-20 flex w-max ${isTouch ? 'anim-marquee' : ''} whitespace-nowrap font-display text-[clamp(3rem,8vw,8rem)] font-extrabold leading-none tracking-[-0.04em] md:mb-28`}>
         {[...words, ...words].map((w, i) => (
           <span key={i} className="flex items-center">
             <span className={i % 2 ? 'text-outline' : 'text-bone'}>{w}</span>
