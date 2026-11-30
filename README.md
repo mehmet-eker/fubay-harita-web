@@ -26,7 +26,7 @@ Açık mod renkleri `src/styles/index.css` içinde `:root[data-theme='light']` v
 
 ## Yayınlama
 Site, Cloudflare **Worker** (statik varlıklar) olarak `fubay-harita-web` adıyla yayında:
-https://fubaymuhendislik.com (www.fubaymuhendislik.com da bağlı; yedek adres: https://fubay-harita-web.mehmeteker0646.workers.dev)
+https://fubaymuhendislik.com (www.fubaymuhendislik.com da bağlı; http istekleri https adresine yönlenir. `workers.dev` adresi ve önizleme adresleri kapalı.)
 
 ```powershell
 npm run build
