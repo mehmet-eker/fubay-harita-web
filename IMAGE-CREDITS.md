@@ -6,6 +6,7 @@
 | `public/images/harita/d400-*.jpg` | Fubay LinkedIn paylaşımı — D-400 Serik–Alanya LiDAR çalışması |
 | `public/images/harita/ig-*.jpg` | Fubay Instagram (@fubayharita) paylaşımlarının kapak görselleri (640px) |
 | `public/images/harita/ortofoto-d100.webp` | Fubay çalışması — D-100 / Atatürk Caddesi kavşağı ortofoto + halihazır harita (firmanın verdiği dosya, sıkıştırılmadan) |
+| `public/brand/og-image.jpg` | Paylaşım önizleme görseli (1200×630, logodan üretildi) |
 | `public/brand/fubay-logo-full.jpg` | Kurumsal logo (sitede SVG yeniden çizimi kullanılır: `src/components/ui/BrandLogo.tsx`) |
 
 ## Unsplash / Pexels (ikisi de ticari kullanım ücretsiz, atıf zorunlu değil)
