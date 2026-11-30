@@ -49,6 +49,8 @@ type Props = {
   offsetY?: number
   /** yatay konum ayarı (genişliğin oranı) — sahneyi sağa/sola kaydırır */
   offsetX?: number
+  /** sürükleyerek döndürme (fare veya parmakla yatay kaydırma) */
+  draggable?: boolean
 }
 
 /**
@@ -56,7 +58,7 @@ type Props = {
  * Performans: noktalar renklerine göre önceden gruplanır, her karede renk başına tek fillStyle atanır.
  * GÖRSEL: Gerçek bir nokta bulutu görüntüleyici (Potree/three.js) veya render videosu ile değiştirilebilir.
  */
-export default function PointCloud({ className = '', count = 9000, zoom = 0.62, sweep = true, variant = 'terrain', offsetY = 0.05, offsetX = 0 }: Props) {
+export default function PointCloud({ className = '', count = 9000, zoom = 0.62, sweep = true, variant = 'terrain', offsetY = 0.05, offsetX = 0, draggable = false }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -188,7 +190,8 @@ export default function PointCloud({ className = '', count = 9000, zoom = 0.62, 
         odd = !odd
         if (odd) return
       }
-      angle += (scene ? 0.0011 : 0.0016) * step
+      // kullanıcı döndürüyorsa otomatik dönüş bekler
+      if (!dragging && performance.now() > idleUntil) angle += (scene ? 0.0011 : 0.0016) * step
       sweepX = sweepX > extentX ? -extentX : sweepX + (scene ? 0.007 : 0.006) * step
       tilt += (targetTilt - tilt) * 0.05
       draw()
@@ -200,7 +203,34 @@ export default function PointCloud({ className = '', count = 9000, zoom = 0.62, 
       if (visible && !reduced) raf = requestAnimationFrame(loop)
     })
 
+    // Sürükleyerek döndürme: yatay → dönüş, dikey (fare) → eğim
+    let dragging = false
+    let idleUntil = 0
+    let lastX = 0
+    let lastY = 0
+    const onDown = (e: PointerEvent) => {
+      if (!draggable) return
+      dragging = true
+      lastX = e.clientX
+      lastY = e.clientY
+      canvas.setPointerCapture(e.pointerId)
+    }
+    const onUp = () => {
+      if (!dragging) return
+      dragging = false
+      idleUntil = performance.now() + 2500
+    }
     const onMove = (e: PointerEvent) => {
+      if (dragging) {
+        angle += (e.clientX - lastX) * 0.009
+        if (e.pointerType === 'mouse') targetTilt = Math.max(0.15, Math.min(1.25, targetTilt + (e.clientY - lastY) * 0.005))
+        tilt = targetTilt
+        lastX = e.clientX
+        lastY = e.clientY
+        if (reduced || !visible) draw()
+        return
+      }
+      if (draggable || e.pointerType !== 'mouse') return
       const r = canvas.getBoundingClientRect()
       targetTilt = 0.35 + ((e.clientY - r.top) / r.height) * 0.45
     }
@@ -210,13 +240,28 @@ export default function PointCloud({ className = '', count = 9000, zoom = 0.62, 
     io.observe(canvas)
     window.addEventListener('resize', resize)
     canvas.addEventListener('pointermove', onMove)
+    canvas.addEventListener('pointerdown', onDown)
+    canvas.addEventListener('pointerup', onUp)
+    canvas.addEventListener('pointercancel', onUp)
     return () => {
+      canvas.removeEventListener('pointerdown', onDown)
+      canvas.removeEventListener('pointerup', onUp)
+      canvas.removeEventListener('pointercancel', onUp)
       cancelAnimationFrame(raf)
       io.disconnect()
       window.removeEventListener('resize', resize)
       canvas.removeEventListener('pointermove', onMove)
     }
-  }, [count, zoom, sweep, variant, offsetY, offsetX])
+  }, [count, zoom, sweep, variant, offsetY, offsetX, draggable])
 
-  return <canvas ref={canvasRef} className={`h-full w-full ${className}`} aria-label="3D nokta bulutu önizlemesi" role="img" />
+  return (
+    <canvas
+      ref={canvasRef}
+      // pan-y: telefonda dikey kaydırma sayfayı kaydırır, yatay kaydırma modeli döndürür
+      style={draggable ? { touchAction: 'pan-y' } : undefined}
+      className={`h-full w-full ${draggable ? 'cursor-grab select-none active:cursor-grabbing' : ''} ${className}`}
+      aria-label="3D nokta bulutu önizlemesi — sürükleyerek döndürün"
+      role="img"
+    />
+  )
 }

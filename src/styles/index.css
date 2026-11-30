@@ -8,11 +8,11 @@
   --color-line-strong: rgb(255 255 255 / 0.16);
   --color-bone: #ebe8e2;
   --color-mute: #8b919b;
-  --color-amber: #f97316;
-  --color-cyan: #22d3ee;
+  --color-harita: #f97316;
+  --color-insaat: #38bdf8;
   /* Marka bronzu (logo) — koyu zeminde okunurluk için bir ton açık */
   --color-brand: #c08a3e;
-  /* Vurgu rengi: genelde marka bronzu; .theme-harita (cyan) / .theme-insaat (turuncu) ile ezilir */
+  /* Vurgu rengi: genelde marka bronzu; .theme-harita (turuncu) / .theme-insaat (mavi) ile ezilir */
   --color-accent: #c08a3e;
   --color-accent-rgb: 192 138 62;
   --color-amber-soft: #fdba74;
@@ -62,8 +62,8 @@
   --color-accent: #a16b24;
   --color-accent-rgb: 161 107 36;
   --color-brand: #a16b24;
-  --color-amber: #ea580c;
-  --color-cyan: #0891b2;
+  --color-harita: #ea580c;
+  --color-insaat: #0284c7;
   --fg-rgb: 17 20 24;
   --grid-rgb: 17 20 24;
   --grid-a: 0.06;
@@ -79,8 +79,8 @@
   --color-accent: #c08a3e;
   --color-accent-rgb: 192 138 62;
   --color-brand: #c08a3e;
-  --color-amber: #f97316;
-  --color-cyan: #22d3ee;
+  --color-harita: #f97316;
+  --color-insaat: #38bdf8;
   --fg-rgb: 255 255 255;
   --grid-rgb: 255 255 255;
   --grid-a: 0.045;
@@ -88,22 +88,9 @@
 }
 
 /* ---------- Sektör temaları ----------
-   Harita: soğuk / teknolojik — lacivert-slate zemin, elektrik cyan vurgu
-   İnşaat: sıcak / endüstriyel — asfalt antrasit zemin, şantiye turuncusu */
+   Harita: sıcak antrasit zemin, turuncu vurgu
+   İnşaat: lacivert zemin, mavi vurgu */
 .theme-harita {
-  --color-ink: #070d17;
-  --color-ink-2: #0b1422;
-  --color-ink-3: #111d2f;
-  --color-line: rgb(148 190 230 / 0.1);
-  --color-line-strong: rgb(148 190 230 / 0.2);
-  --color-mute: #8a9bb1;
-  --color-accent: #22d3ee;
-  --color-accent-rgb: 34 211 238;
-  --grid-rgb: 56 189 248;
-  --grid-a: 0.07;
-  color: var(--color-bone);
-}
-.theme-insaat {
   --color-ink: #111111;
   --color-ink-2: #181716;
   --color-ink-3: #201e1c;
@@ -112,24 +99,26 @@
   --color-mute: #9a928a;
   --color-accent: #f97316;
   --color-accent-rgb: 249 115 22;
+  --grid-rgb: 249 115 22;
+  --grid-a: 0.06;
+  color: var(--color-bone);
+}
+.theme-insaat {
+  --color-ink: #070d17;
+  --color-ink-2: #0b1422;
+  --color-ink-3: #111d2f;
+  --color-line: rgb(148 190 230 / 0.1);
+  --color-line-strong: rgb(148 190 230 / 0.2);
+  --color-mute: #8a9bb1;
+  --color-accent: #38bdf8;
+  --color-accent-rgb: 56 189 248;
+  --grid-rgb: 56 189 248;
+  --grid-a: 0.07;
   color: var(--color-bone);
 }
 
 /* Açık mod sektör paletleri (force-dark alanlar hariç) */
 :root[data-theme='light'] .theme-harita:not(.force-dark):not(.force-dark .theme-harita) {
-  --color-ink: #f1f5f9;
-  --color-ink-2: #e4ebf2;
-  --color-ink-3: #d8e2ec;
-  --color-line: rgb(15 40 70 / 0.12);
-  --color-line-strong: rgb(15 40 70 / 0.22);
-  --color-bone: #0b1422;
-  --color-mute: #52637a;
-  --color-accent: #0891b2;
-  --color-accent-rgb: 8 145 178;
-  --grid-rgb: 8 145 178;
-  --grid-a: 0.09;
-}
-:root[data-theme='light'] .theme-insaat:not(.force-dark):not(.force-dark .theme-insaat) {
   --color-ink: #f4f1ec;
   --color-ink-2: #ebe6de;
   --color-ink-3: #e0d9ce;
@@ -139,6 +128,21 @@
   --color-mute: #6b6258;
   --color-accent: #ea580c;
   --color-accent-rgb: 234 88 12;
+  --grid-rgb: 234 88 12;
+  --grid-a: 0.08;
+}
+:root[data-theme='light'] .theme-insaat:not(.force-dark):not(.force-dark .theme-insaat) {
+  --color-ink: #f1f5f9;
+  --color-ink-2: #e4ebf2;
+  --color-ink-3: #d8e2ec;
+  --color-line: rgb(15 40 70 / 0.12);
+  --color-line-strong: rgb(15 40 70 / 0.22);
+  --color-bone: #0b1422;
+  --color-mute: #52637a;
+  --color-accent: #0284c7;
+  --color-accent-rgb: 2 132 199;
+  --grid-rgb: 2 132 199;
+  --grid-a: 0.09;
 }
 
 @utility glow-accent {

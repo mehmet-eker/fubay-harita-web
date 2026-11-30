@@ -25,15 +25,18 @@ export default function PointCloudSection() {
             <span className="text-accent">bulutu.</span>
           </motion.h2>
           <p className="mt-8 max-w-md leading-relaxed text-mute">
-            Her nokta bir lazer ölçümü. Fareyle eğip inceleyin.
+            Her nokta bir lazer ölçümü. Sürükleyerek döndürün.
           </p>
         </div>
 
         <div className="relative md:col-span-7">
           <div className="relative aspect-square w-full border border-line bg-ink sm:aspect-[4/3]">
             <div className="absolute inset-0 bg-grid opacity-50" />
-            <PointCloud variant="scene" className="relative cursor-crosshair" count={40000} zoom={0.44} offsetY={0.06} />
-            <span className="absolute left-4 top-4 font-mono text-[10px] uppercase tracking-[0.16em] text-mute">LAS 1.4 · ~40K nokta · yükseklik renkli</span>
+            <PointCloud variant="scene" className="relative" count={40000} zoom={0.44} offsetY={0.06} draggable />
+            <span className="pointer-events-none absolute left-4 top-4 hidden font-mono sm:block text-[10px] uppercase tracking-[0.16em] text-mute">LAS 1.4 · ~40K nokta · yükseklik renkli</span>
+            <span className="pointer-events-none absolute right-4 top-4 flex items-center gap-1.5 bg-accent px-2 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ink">
+              ↔ Sürükle · döndür
+            </span>
             <span className="absolute bottom-4 right-4 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-mute">
               <span className="h-2 w-10" style={{ background: 'linear-gradient(90deg,#2648a8,#1e84cd,#22b8be,#3ebe78,#a8ce48,#ecc440,#ee802e)' }} /> Yükseklik
             </span>
@@ -45,7 +48,7 @@ export default function PointCloudSection() {
         <div className="mx-auto grid max-w-[1600px] grid-cols-2 md:grid-cols-4">
           {surveyStats.map((s, i) => (
             <div key={s.label} className={`px-4 py-10 md:px-8 md:py-14 ${i > 0 ? 'md:border-l md:border-line' : ''} ${i % 2 ? 'border-l border-line' : ''} ${i > 1 ? 'border-t border-line md:border-t-0' : ''}`}>
-              <Counter {...s} className="font-display text-4xl font-extrabold tracking-[-0.04em] md:text-6xl" />
+              <Counter {...s} className="font-display text-[2rem] font-extrabold tracking-[-0.04em] sm:text-4xl lg:text-5xl xl:text-6xl" />
               <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-mute">{s.label}</p>
             </div>
           ))}

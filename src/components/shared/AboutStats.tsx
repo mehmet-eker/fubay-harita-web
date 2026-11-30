@@ -1,13 +1,18 @@
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
-import { aboutStats, workRegions } from '../../data/content'
+import { aboutStats, workRegions, type Sector } from '../../data/content'
 import { isTouch } from '../../lib/device'
 import Counter from '../ui/Counter'
 
-const words = ['LiDAR', 'Nokta Bulutu', 'Ortofoto', 'Yol Yapımı', 'Çevre Düzenleme', 'Parke Taşı', 'Kaldırım & Bordür']
+// Kayan bant, bulunulan bölüme göre değişir
+const bandWords: Record<Sector, string[]> = {
+  harita: ['LiDAR', 'Nokta Bulutu', 'Ortofoto', '3D Arazi Modeli', 'Halihazır Harita', 'Fotogrametri'],
+  insaat: ['Yol Yapımı', 'Çevre Düzenleme', 'Parke & Tretuvar', 'Altyapı', 'İçme Suyu', 'Kanalizasyon'],
+}
 
 /** "Rakamlarla FUBAY" — her iki deneyimin altında ortak kurumsal güven bandı. */
-export default function AboutStats() {
+export default function AboutStats({ sector }: { sector: Sector }) {
+  const words = bandWords[sector]
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
   const x = useTransform(scrollYProgress, [0, 1], ['0%', '-30%'])
@@ -38,14 +43,14 @@ export default function AboutStats() {
             viewport={{ once: true, margin: '-15%' }}
             transition={{ duration: 0.8 }}
           >
-            Ölçen ve inşa eden tek ekip. Araziyi milimetrik veriyle okuyor, güzergahı aynı veriyle sahada hayata geçiriyoruz.
+            Ölçen ve inşa eden mühendislik. Araziyi milimetrik veriyle okuyor, projeyi aynı veriyle sahada hayata geçiriyoruz.
           </motion.p>
           <p className="mt-6 max-w-md leading-relaxed text-mute">
             {/* METİN: Kuruluş hikayesi, belgeler (ISO 9001, vb.) ve referans kurumlar buraya. */}
             Kamu ve özel sektör için harita, altyapı ve üstyapı projelerinde; planlamadan teslimata kadar tek sorumluluk, tek veri zinciri.
           </p>
           <p className="eyebrow mt-10">Sahada olduğumuz iller</p>
-          <p className="mt-3 max-w-md leading-relaxed text-bone/85">{workRegions.join(' · ')}</p>
+          <p className="mt-3 max-w-md text-2xl font-bold tracking-[-0.02em] text-bone">{workRegions}</p>
         </div>
 
         <div className="grid grid-cols-2 gap-px self-end overflow-hidden border border-line bg-line md:col-span-7">
@@ -58,7 +63,7 @@ export default function AboutStats() {
               viewport={{ once: true }}
               transition={{ delay: i * 0.08 }}
             >
-              <Counter {...s} className="font-display text-4xl font-extrabold tracking-[-0.04em] md:text-6xl" />
+              <Counter {...s} className="font-display text-[2rem] font-extrabold tracking-[-0.04em] sm:text-4xl lg:text-5xl xl:text-6xl" />
               <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-mute">{s.label}</p>
             </motion.div>
           ))}

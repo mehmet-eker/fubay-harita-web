@@ -6,7 +6,7 @@ const ease = [0.76, 0, 0.24, 1] as const
 
 /**
  * Her sayfayı saran geçiş katmanı.
- * Çıkışta: koyu panel alttan yükselir (önünde amber çizgi).
+ * Çıkışta: koyu panel alttan yükselir (önünde vurgu renginde çizgi).
  * Girişte: aynı panel yukarı doğru çekilip yeni sayfayı açar.
  */
 export default function PageTransition({ children, theme }: { children: ReactNode; theme?: 'harita' | 'insaat' }) {

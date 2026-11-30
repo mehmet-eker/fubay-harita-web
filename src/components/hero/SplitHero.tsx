@@ -7,14 +7,14 @@ import { BrandMark } from '../ui/BrandLogo'
 import MediaPlaceholder from '../ui/MediaPlaceholder'
 import HeroPanel from './HeroPanel'
 
-/* ---------- Harita paneli: lacivert zemin, cyan topografya + LiDAR tarama ---------- */
+/* ---------- Harita paneli: turuncu topografya + LiDAR tarama ---------- */
 function SurveyVisual() {
   const lines = useMemo(() => [...hill(330, 300, 260, 9, 3), ...hill(760, 560, 200, 7, 41), ...hill(120, 720, 150, 5, 77)], [])
   return (
     <div className="absolute inset-0">
-      {/* Gerçek saha fotoğrafı: D-400 LiDAR işi (LinkedIn) */}
+      {/* Fubay'ın kendi ortofoto çalışması: D-100 kavşağı */}
       <div className="absolute inset-0">
-        <MediaPlaceholder label="İHA, D-400 karayolu kenarında" src="/images/harita/d400-drone.jpg" className="h-full w-full" hideLabel />
+        <MediaPlaceholder label="D-100 kavşağı ortofoto haritası" src="/images/harita/ortofoto-d100.webp" className="h-full w-full" hideLabel />
       </div>
       <svg viewBox="0 0 900 900" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden>
         {lines.map((d, i) => (
@@ -44,7 +44,7 @@ function SurveyVisual() {
   )
 }
 
-/* ---------- İnşaat paneli: asfalt zemin, şerit dokusu, amber yol ---------- */
+/* ---------- İnşaat paneli: yol fotoğrafı + ikaz şeridi (mavi) ---------- */
 function BuildVisual() {
   return (
     <div className="absolute inset-0">
@@ -122,8 +122,8 @@ export default function SplitHero() {
           viewport={{ once: true }}
           transition={{ type: 'spring', stiffness: 200, damping: 18 }}
         >
-          {/* Sol yarı cyan (Harita), sağ yarı amber (İnşaat), üstünde FUBAY pin logosu */}
-          <span className="grid h-12 w-12 place-items-center rounded-full" style={{ background: 'linear-gradient(90deg,#22D3EE 50%,#F97316 50%)' }}>
+          {/* Sol yarı turuncu (Harita), sağ yarı mavi (İnşaat), üstünde FUBAY pin logosu */}
+          <span className="grid h-12 w-12 place-items-center rounded-full" style={{ background: 'linear-gradient(90deg,var(--color-harita) 50%,var(--color-insaat) 50%)' }}>
             <BrandMark className="h-8 w-auto" color="#0b0d10" />
           </span>
         </motion.span>

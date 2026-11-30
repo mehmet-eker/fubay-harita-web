@@ -15,7 +15,7 @@ function rng(seed: number) {
 }
 
 // ---- Palet ----------------------------------------------------------------
-// 0..15: zemin yükseklik rampası (mavi → cyan → yeşil → sarı → turuncu)
+// 0..15: zemin yükseklik rampası (mavi → camgöbeği → yeşil → sarı → turuncu)
 const RAMP: [number, number, number][] = [
   [38, 72, 168],
   [30, 132, 205],

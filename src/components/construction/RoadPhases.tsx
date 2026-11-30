@@ -33,20 +33,18 @@ function RoadRail({ progress }: { progress: MotionValue<number> }) {
     <div className="relative h-full w-full">
       <svg viewBox="0 0 200 1000" preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible" aria-hidden>
         {/* alt temel (serilmemiş) */}
-        <path d={ROAD} fill="none" stroke="#3a3027" strokeWidth="34" vectorEffect="non-scaling-stroke" className="[stroke-width:22px] md:[stroke-width:40px]" />
-        {/* serilen asfalt */}
-        <motion.path
-          ref={pathRef}
-          d={ROAD}
-          fill="none"
-          stroke="#1c1d1f"
-          strokeWidth="34"
-          vectorEffect="non-scaling-stroke"
-          className="[stroke-width:22px] md:[stroke-width:40px]"
-          style={{ pathLength: progress }}
-        />
-        {/* orta şerit (amber, ilerleme) */}
-        <motion.path d={ROAD} fill="none" stroke="#F97316" strokeWidth="2.5" vectorEffect="non-scaling-stroke" style={{ pathLength: progress }} />
+        <path d={ROAD} fill="none" stroke="#2b3340" strokeWidth="34" vectorEffect="non-scaling-stroke" className="[stroke-width:22px] md:[stroke-width:40px]" />
+        {/* Serilen asfalt + orta şerit: işaretçinin bulunduğu yüksekliğe kadar kırpılır,
+            böylece çizgi işaretçiyle tam aynı yerde biter (önden gitmez) */}
+        <defs>
+          <clipPath id="road-laid">
+            <rect x="-200" y="-50" width="600" height={(pos.y / 100) * 1000 + 50} />
+          </clipPath>
+        </defs>
+        <g clipPath="url(#road-laid)">
+          <path ref={pathRef} d={ROAD} fill="none" stroke="#14181e" strokeWidth="34" vectorEffect="non-scaling-stroke" className="[stroke-width:22px] md:[stroke-width:40px]" />
+          <path d={ROAD} fill="none" stroke="var(--color-accent)" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
+        </g>
       </svg>
 
       {/* Aşama işaretçileri */}
@@ -101,8 +99,8 @@ function PhaseCard({ phase, index }: { phase: (typeof phases)[number]; index: nu
         </motion.div>
 
         <motion.div style={isTouch ? undefined : { y: textY }}>
-          <p className="font-mono text-xs tracking-[0.16em] text-accent">AŞAMA {phase.no}</p>
-          <h3 className="mt-3 font-display text-5xl font-extrabold tracking-[-0.04em] md:text-7xl">{phase.title}</h3>
+          <p className="font-mono text-xs tracking-[0.16em] text-accent">HİZMET {phase.no}</p>
+          <h3 className="mt-3 font-display text-4xl font-extrabold tracking-[-0.04em] sm:text-5xl md:text-7xl">{phase.title}</h3>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-mute">{phase.text}</p>
           {/* Bilgi etiketleri — tıklanabilir görünmesin diye satır/çizgi değil, sade onay işaretli liste */}
           <ul className="mt-7 space-y-2.5">
@@ -129,10 +127,10 @@ export default function RoadPhases() {
         <p className="eyebrow flex items-center gap-3">
           <span className="text-accent">03</span>
           <span className="h-px w-8 bg-line-strong" />
-          İş akışı
+          Hizmetlerimiz
         </p>
         <h2 className="display-lg mt-6 max-w-4xl">
-          Kazıdan kaplamaya,
+          Projeden imalata,
           <br />
           <span className="text-bone/35">tek ekip.</span>
         </h2>

@@ -12,13 +12,13 @@ npm run build    # dist/
 | Yol | İçerik |
 | --- | --- |
 | `/` | Kurumsal giriş + Rakamlarla FUBAY → "Faaliyet Alanlarımızı Keşfet" → tam ekran sektör seçimi (hover'da genişleyen paneller) → İletişim |
-| `/harita` | Hero → 3D nokta bulutu → Ortofoto (uçuş rotasıyla açılan harita) → 3D arazi modeli (DTM/DSM/Kontur) → Hizmetler → Projeler |
-| `/insaat` | Hero (scroll ile akan yol şeridi) → Güzergah + parallax aşama kartları → Yatay proje şeridi |
+| `/harita` | Hero → 3D nokta bulutu (sürükleyerek döndürülür) → Ortofoto (drone'un serpantin uçuşuyla açılan D-100 ortofotosu) → 3D arazi modeli (DTM/DSM/Kontur otomatik geçiş, döndürülebilir) → Hizmetler → Projeler + sosyal medya |
+| `/insaat` | Hero → Hizmetler (yol, çevre düzenleme, parke & tretuvar, altyapı) → "Projeden imalata" güzergahı + hizmet kartları → Sahadan (6 uygulama alanı) |
 
-Navbar'daki switcher iki sektör arasında geçiş yapar; "Teklif Al" butonu bulunduğunuz sayfadaki `#iletisim` bölümüne kaydırır.
+Navbar'daki switcher iki sektör arasında geçiş yapar; "İletişim" butonu bulunduğunuz sayfadaki `#iletisim` bölümüne kaydırır. Ana sayfadayken logoya basmak sayfanın başına döner.
 
 ## Sektör temaları
-`.theme-harita` (lacivert zemin + cyan) ve `.theme-insaat` (asfalt antrasit + #F97316) sınıfları `src/styles/index.css` içinde; `ink`, `line`, `mute` ve `accent` renklerini ezer. Bileşenlerde sabit renk yerine `text-accent`, `bg-ink` vb. kullanın — sayfa hangi temadaysa otomatik uyum sağlar.
+`.theme-harita` (antrasit zemin + turuncu #F97316) ve `.theme-insaat` (lacivert zemin + mavi #38BDF8) sınıfları `src/styles/index.css` içinde; `ink`, `line`, `mute` ve `accent` renklerini ezer. Bileşenlerde sabit renk yerine `text-accent`, `bg-ink` vb. kullanın — sayfa hangi temadaysa otomatik uyum sağlar.
 
 ## Açık / koyu mod
 Navbar'daki ay/güneş düğmesi. Varsayılan koyu; seçim `localStorage` (`fubay-theme`) içinde saklanır ve `index.html`'deki küçük betikle sayfa çizilmeden uygulanır.
@@ -39,14 +39,14 @@ npx.cmd wrangler deploy
 - Özel alan adı bağlamak için: Cloudflare Dashboard → Workers & Pages → fubay-harita-web → Settings → Domains & Routes (alan adının DNS'i Cloudflare'de olmalı).
 
 ## İçerik ve görseller
-- **Fotoğraf kaynakları:** `IMAGE-CREDITS.md` — firmanın kendi fotoğrafları (LinkedIn) ve Unsplash'ten alınan temsili fotoğraflar. Kendi saha fotoğraflarınız olunca aynı dosya adıyla değiştirin.
+- **Fotoğraf kaynakları:** `IMAGE-CREDITS.md` — firmanın kendi fotoğrafları (LinkedIn, Instagram, ortofoto) ve Unsplash'ten alınan temsili fotoğraflar. Kendi saha fotoğraflarınız olunca aynı dosya adıyla değiştirin.
 - **Logo:** `src/components/ui/BrandLogo.tsx` (SVG); orijinal dosya `public/brand/fubay-logo-full.jpg`.
 - **Tüm metinler ve rakamlar:** `src/data/content.ts` (rakamlar örnek değerdir — güncelleyin).
 - **Görseller:** Kodda `GÖRSEL:` yorumu olan her yer bir `MediaPlaceholder`'dır. Gerçek dosyayı `public/images/...` altına koyup bileşene `src="/images/..."` (veya video için `video="/videos/..."`) vermeniz yeterli; oran ve karartma overlay'i hazır.
   ```bash
   grep -rn "GÖRSEL" src
   ```
-- **İletişim formu:** `src/components/shared/ContactSection.tsx` içindeki `onSubmit` şimdilik sadece başarı ekranı gösterir — form servisinizi oraya bağlayın.
+- **İletişim:** Teklif formu yok; `ContactSection.tsx` telefon, WhatsApp, e-posta ve ofis kartlarını gösterir.
 - **Şirket bilgileri:** `company` nesnesi (`content.ts`). Ofis koordinatı Çekmeköy için yaklaşıktır; tam konumla güncelleyin (yol tarifi butonu adresi kullanır).
 
 ## Animasyon notları

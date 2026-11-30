@@ -26,20 +26,17 @@ export default function ProjectsStrip() {
         </p>
         <h2 className="display-lg mt-5">Sahadan.</h2>
 
-        <div className="mt-12 grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-5">
+        <div className="mt-12 grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-3">
           {workAreas.map((a, i) => (
             <motion.article
               key={a.title}
-              className={i === workAreas.length - 1 ? 'col-span-2 lg:col-span-1' : ''}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-8%' }}
               transition={{ duration: 0.7, delay: i * 0.07, ease: [0.16, 1, 0.3, 1] }}
             >
               <div
-                className={`relative w-full overflow-hidden border border-line bg-ink-2 ${
-                  i === workAreas.length - 1 ? 'aspect-[2/1] lg:aspect-[4/5]' : 'aspect-[4/5]'
-                }`}
+                className="relative aspect-[4/5] w-full overflow-hidden border border-line bg-ink-2 lg:aspect-[3/2]"
               >
                 {/* GÖRSEL: content.ts → workAreas içinde bu alana src verin (ör. /images/insaat/parke-01.jpg) */}
                 {a.src ? (

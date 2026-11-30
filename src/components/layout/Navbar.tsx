@@ -8,8 +8,8 @@ import BrandLogo from '../ui/BrandLogo'
 import SectorSwitcher from './SectorSwitcher'
 import ThemeToggle from './ThemeToggle'
 
-export function Logo({ subtitle = false, compact = false }: { subtitle?: boolean; compact?: boolean }) {
-  return <BrandLogo subtitle={subtitle} compact={compact} />
+export function Logo({ subtitle = false, compact = false, large = false }: { subtitle?: boolean; compact?: boolean; large?: boolean | 'xl' }) {
+  return <BrandLogo subtitle={subtitle} compact={compact} large={large} />
 }
 
 export default function Navbar() {
@@ -29,21 +29,29 @@ export default function Navbar() {
         scrolled ? 'border-b border-line bg-ink/75 backdrop-blur-md' : 'border-b border-transparent'
       }`}
     >
-      <nav className="mx-auto flex h-16 max-w-[1600px] items-center justify-between gap-3 px-4 md:h-[72px] md:px-8">
-        <Link to="/" aria-label="FUBAY ana sayfa" className="shrink-0">
-          <Logo compact />
+      <nav className="mx-auto flex h-[72px] max-w-[1600px] items-center justify-between gap-2 px-3 min-[380px]:gap-3 min-[380px]:px-4 md:h-20 md:px-8">
+        <Link
+          to="/"
+          aria-label="FUBAY ana sayfa"
+          className="shrink-0"
+          // Zaten ana sayfadaysak sayfanın en başına kaydır
+          onClick={() => {
+            if (pathname === '/') scrollTo(0)
+          }}
+        >
+          <Logo compact large />
         </Link>
 
         <SectorSwitcher active={active} />
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 min-[380px]:gap-2">
         <ThemeToggle />
         <button
           type="button"
           onClick={() => scrollTo('#iletisim')}
           className="group flex shrink-0 items-center gap-2 rounded-full bg-bone px-3 py-2 text-sm font-semibold text-ink transition-colors hover:bg-accent md:px-5"
         >
-          <span className="hidden md:inline">Teklif Al</span>
+          <span className="hidden md:inline">İletişim</span>
           <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </button>
         </div>

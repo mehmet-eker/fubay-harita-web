@@ -20,8 +20,8 @@ export default function Survey() {
         <TerrainModel />
         <ServicesGrid />
         <LidarProjects />
-        <AboutStats />
-        <ContactSection defaultSector="harita" />
+        <AboutStats sector="harita" />
+        <ContactSection />
       </main>
       <Footer />
     </PageTransition>

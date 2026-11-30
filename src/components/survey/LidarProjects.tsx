@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { ArrowUpRight } from 'lucide-react'
 import { company, fieldPhotos, lidarProjects } from '../../data/content'
 import PointCloud from './PointCloud'
 
@@ -86,22 +87,36 @@ export default function LidarProjects() {
           ))}
         </div>
 
-        <a
-          href={company.linkedin}
-          target="_blank"
-          rel="noreferrer"
-          className="mt-8 inline-flex items-center gap-2 border-b border-line-strong pb-1 text-sm transition-colors hover:border-accent hover:text-accent"
-        >
-          LinkedIn →
-        </a>
-        <a
-          href={company.instagram}
-          target="_blank"
-          rel="noreferrer"
-          className="ml-6 mt-8 inline-flex items-center gap-2 border-b border-line-strong pb-1 text-sm transition-colors hover:border-accent hover:text-accent"
-        >
-          Instagram · @fubayharita →
-        </a>
+        {/* Sosyal medya — sade, marka renginde küçük ikonlu bağlantılar */}
+        <div className="mt-10 flex flex-wrap items-center gap-3">
+          <span className="eyebrow mr-2">Sahadan güncel paylaşımlar</span>
+          <a
+            href={company.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            className="group inline-flex items-center gap-3 rounded-full border border-line-strong py-1.5 pl-1.5 pr-4 text-sm font-semibold transition-colors hover:border-[#0a66c2]"
+          >
+            <span className="grid h-8 w-8 place-items-center rounded-full bg-[#0a66c2] font-display text-[13px] font-extrabold text-white">in</span>
+            LinkedIn
+            <ArrowUpRight className="h-4 w-4 text-mute transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-bone" />
+          </a>
+          <a
+            href={company.instagram}
+            target="_blank"
+            rel="noreferrer"
+            className="group inline-flex items-center gap-3 rounded-full border border-line-strong py-1.5 pl-1.5 pr-4 text-sm font-semibold transition-colors hover:border-[#dd2a7b]"
+          >
+            <span className="grid h-8 w-8 place-items-center rounded-full bg-[linear-gradient(45deg,#f58529,#dd2a7b_55%,#8134af)] text-white">
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+            </span>
+            @fubayharita
+            <ArrowUpRight className="h-4 w-4 text-mute transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-bone" />
+          </a>
+        </div>
       </div>
     </section>
   )

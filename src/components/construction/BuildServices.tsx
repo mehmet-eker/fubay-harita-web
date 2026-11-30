@@ -1,8 +1,8 @@
 import { motion } from 'framer-motion'
-import { BrickWall, Footprints, Route, Trees } from 'lucide-react'
+import { BrickWall, Droplets, Route, Trees } from 'lucide-react'
 import { buildServices, type BuildIcon } from '../../data/content'
 
-const icons: Record<BuildIcon, typeof Route> = { Route, Trees, BrickWall, Footprints }
+const icons: Record<BuildIcon, typeof Route> = { Route, Trees, BrickWall, Droplets }
 
 // Her hizmetin kendi küçük çizimi (index.css → pattern-*)
 const patterns = {
@@ -12,7 +12,7 @@ const patterns = {
   curb: 'pattern-curb',
 } as const
 
-/** İnşaat hizmetleri: yol, çevre düzenleme, parke taşı, kaldırım & bordür. */
+/** İnşaat hizmetleri: yol, çevre düzenleme, parke & tretuvar, altyapı. */
 export default function BuildServices() {
   return (
     <section className="relative border-t border-line py-24 md:py-32">

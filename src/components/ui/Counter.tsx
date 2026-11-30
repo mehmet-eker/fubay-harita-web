@@ -14,20 +14,23 @@ export default function Counter({ value, prefix = '', suffix = '', decimals = 0,
     const el = ref.current
     if (!el) return
     if (!inView) {
-      el.textContent = prefix + format(0, decimals) + suffix
+      el.textContent = format(0, decimals)
       return
     }
     const controls = animate(0, value, {
       duration: 1.8,
       ease: [0.16, 1, 0.3, 1],
-      onUpdate: (v) => (el.textContent = prefix + format(v, decimals) + suffix),
+      onUpdate: (v) => (el.textContent = format(v, decimals)),
     })
     return () => controls.stop()
   }, [inView, value, prefix, suffix, decimals])
 
   return (
-    <span ref={ref} className={`tabular-nums ${className}`}>
-      {prefix + format(value, decimals) + suffix}
+    <span className={`whitespace-nowrap tabular-nums ${className}`}>
+      {prefix}
+      <span ref={ref}>{format(value, decimals)}</span>
+      {/* birim küçük yazılır: dar ekranda büyük rakam sığsın */}
+      {suffix && <span className="text-[0.55em] tracking-[-0.02em]">{suffix}</span>}
     </span>
   )
 }

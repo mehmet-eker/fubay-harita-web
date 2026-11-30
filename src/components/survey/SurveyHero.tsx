@@ -21,7 +21,7 @@ export default function SurveyHero() {
           GÖRSEL: Gerçek bir LiDAR nokta bulutu videosu (ör. Nevşehir uçuşu) buraya konabilir */}
       <motion.div
         style={isTouch ? undefined : { y }}
-        className="absolute inset-0 top-16 md:[mask-image:linear-gradient(to_right,transparent_8%,black_42%)]"
+        className="absolute inset-0 top-[72px] md:top-20 md:[mask-image:linear-gradient(to_right,transparent_8%,black_42%)]"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1.6, delay: 0.4 }}

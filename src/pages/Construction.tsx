@@ -15,8 +15,8 @@ export default function Construction() {
         <BuildServices />
         <RoadPhases />
         <ProjectsStrip />
-        <AboutStats />
-        <ContactSection defaultSector="insaat" />
+        <AboutStats sector="insaat" />
+        <ContactSection />
       </main>
       <Footer />
     </PageTransition>

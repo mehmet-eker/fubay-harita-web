@@ -11,7 +11,7 @@ export default function Footer() {
       <div className="mx-auto max-w-[1600px] px-4 py-16 md:px-8">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
-            <Logo subtitle />
+            <Logo subtitle large="xl" />
             <p className="mt-6 font-semibold">{company.legalName}</p>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-mute">
               Ölçümden inşaata: araziyi milimetrik hassasiyetle okuyan, güzergahı sahada hayata geçiren mühendislik.
@@ -39,7 +39,10 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href={`mailto:${company.email}`} className="transition-colors hover:text-accent">{company.email}</a>
+                <a href={`mailto:${company.email}`} className="break-words transition-colors hover:text-accent">
+                  {company.email.split('@')[0]}@<wbr />
+                  {company.email.split('@')[1]}
+                </a>
               </li>
               <li>
                 <a href={company.webHref} target="_blank" rel="noreferrer" className="transition-colors hover:text-accent">{company.web}</a>
@@ -67,8 +70,8 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-16 flex flex-col justify-between gap-3 border-t border-line pt-6 font-mono text-[11px] uppercase tracking-[0.14em] text-mute md:flex-row">
-          <span>© {new Date().getFullYear()} {company.legalFull}</span>
-          <span>EPSG:5254 · TUREF / TM33</span>
+          <span>© {company.founded} {company.legalFull}</span>
+          <span>TUREF / TM30 (EPSG: 5254)</span>
         </div>
       </div>
     </footer>

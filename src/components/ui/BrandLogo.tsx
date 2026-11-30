@@ -34,13 +34,15 @@ export function BrandMark({ className = 'h-9 w-auto', color = BRAND_BRONZE, hole
  * Tam logo: işaret + "FUBAY" + (isteğe bağlı) alt yazı.
  * compact: dar ekranlarda (navbar) yalnızca pin işareti.
  */
-export default function BrandLogo({ subtitle = false, compact = false, className = '' }: { subtitle?: boolean; compact?: boolean; className?: string }) {
+export default function BrandLogo({ subtitle = false, compact = false, large = false, className = '' }: { subtitle?: boolean; compact?: boolean; large?: boolean | 'xl'; className?: string }) {
   return (
-    <span className={`flex items-center gap-2.5 text-brand ${className}`}>
-      <BrandMark className="h-9 w-auto" color="currentColor" />
+    <span className={`flex items-center gap-3 text-brand ${className}`}>
+      <BrandMark className={large === 'xl' ? 'h-16 w-auto md:h-20' : large ? 'h-10 w-auto min-[380px]:h-11 md:h-12' : 'h-9 w-auto'} color="currentColor" />
       <span className={`flex-col leading-none ${compact ? 'hidden sm:flex' : 'flex'}`}>
-        <span className="font-logo text-[1.45rem] font-extrabold tracking-[0.01em]">FUBAY</span>
-        {subtitle && <span className="font-logo mt-1.5 text-[10px] font-light tracking-[0.01em]">Mühendislik ve İnşaat Tic. Ltd. Şti.</span>}
+        <span className={`font-logo font-extrabold tracking-[0.01em] ${large === 'xl' ? 'text-[2.4rem] md:text-[2.9rem]' : large ? 'text-[1.85rem]' : 'text-[1.45rem]'}`}>FUBAY</span>
+        {subtitle && (
+          <span className={`font-logo font-light tracking-[0.01em] ${large === 'xl' ? 'mt-2.5 text-[13px] md:text-[15px]' : large ? 'mt-2 text-[12px]' : 'mt-1.5 text-[10px]'}`}>Mühendislik ve İnşaat Tic. Ltd. Şti.</span>
+        )}
       </span>
     </span>
   )
