@@ -40,8 +40,8 @@ export const company = {
   phoneHref: 'tel:+905396760918',
   whatsapp: 'https://wa.me/905396760918',
   email: 'fubaymuhendislik@gmail.com',
-  web: 'fubayharita.com',
-  webHref: 'https://fubayharita.com',
+  web: 'fubaymuhendislik.com',
+  webHref: 'https://fubaymuhendislik.com',
   // Çekmeköy ilçe merkezi civarı yaklaşık koordinat — ofisin tam konumu için güncelleyin
   coords: { lat: 41.0336, lng: 29.1858, label: '41°02′01″ K · 29°11′09″ D' },
   directionsHref: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`,

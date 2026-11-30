@@ -26,7 +26,7 @@ Açık mod renkleri `src/styles/index.css` içinde `:root[data-theme='light']` v
 
 ## Yayınlama
 Site, Cloudflare **Worker** (statik varlıklar) olarak `fubay-harita-web` adıyla yayında:
-https://fubay-harita-web.mehmeteker0646.workers.dev
+https://fubaymuhendislik.com (www.fubaymuhendislik.com da bağlı; yedek adres: https://fubay-harita-web.mehmeteker0646.workers.dev)
 
 ```powershell
 npm run build
@@ -36,7 +36,7 @@ npx.cmd wrangler deploy
 - Ayarlar `wrangler.jsonc` içinde. `not_found_handling: "single-page-application"` sayesinde `/harita`, `/insaat` doğrudan açıldığında `index.html` döner.
 - `public/_redirects` **bilerek yok**: Workers'ta `/* /index.html 200` kuralı "sonsuz döngü" hatasıyla yayını engeller.
 - Önceki sürüme dönmek için: `npx.cmd wrangler rollback`
-- Özel alan adı bağlamak için: Cloudflare Dashboard → Workers & Pages → fubay-harita-web → Settings → Domains & Routes (alan adının DNS'i Cloudflare'de olmalı).
+- Özel alan adı: `fubaymuhendislik.com` ve `www.fubaymuhendislik.com`, Cloudflare Dashboard → Workers & Pages → fubay-harita-web → Domains altında bağlı.
 
 ## İçerik ve görseller
 - **Fotoğraf kaynakları:** `IMAGE-CREDITS.md` — firmanın kendi fotoğrafları (LinkedIn, Instagram, ortofoto) ve Unsplash'ten alınan temsili fotoğraflar. Kendi saha fotoğraflarınız olunca aynı dosya adıyla değiştirin.
