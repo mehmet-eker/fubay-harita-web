@@ -94,19 +94,20 @@ export const lidarProjects = [
     image: '/images/harita/d400-drone.jpg' as string | undefined,
   },
   {
-    place: 'Nevşehir',
-    title: 'İHA LiDAR Uçuşu',
-    metric: '16 km',
-    metricLabel: 'uçuş mesafesi',
-    text: 'Nokta bulutu, DTM ve DSM üretimi.',
-    media: 'Nevşehir LiDAR uçuşu — nokta bulutu',
-    image: undefined as string | undefined, // LinkedIn paylaşımı video; fotoğraf eklenirse buraya
+    // Instagram @fubayharita paylaşımı (DTci2YIAIji) — 3D LiDAR nokta bulutu
+    place: 'LiDAR · Enerji hattı',
+    title: 'Enerji Hattı LiDAR Analizi',
+    metric: '3D',
+    metricLabel: 'nokta bulutu + kontur',
+    text: 'İletken ve direkleri nokta bulutunda ölçüp zemin, bitki ve yapılarla olan mesafeleri kontrol ediyoruz.',
+    media: 'Enerji hattı çevresinin LiDAR nokta bulutu; iletkenler, direk ve kontur çizgileri',
+    image: '/images/harita/enerji-hatti-lidar-3d.jpg' as string | undefined,
   },
 ]
 
 /** Sahadan fotoğraflar — firmanın LinkedIn ve Instagram (@fubayharita) paylaşımlarından */
 export const fieldPhotos = [
-  { src: '/images/harita/ig-enerji-hatti-lidar.jpg', caption: 'Enerji hattı · LiDAR nokta bulutu' },
+  { src: '/images/harita/ig-gerze-iha.jpg', caption: 'Sinop · Gerze · halihazır uçuşu' },
   { src: '/images/harita/ig-polonezkoy-orman-lidar.jpg', caption: 'Polonezköy · ormanda ağaç tespiti' },
   { src: '/images/harita/ig-canakkale-lidar.jpg', caption: 'Çanakkale · LiDAR verisi' },
   { src: '/images/harita/ig-barinak-lidar.jpg', caption: 'Hayvan barınağı alanı · LiDAR' },

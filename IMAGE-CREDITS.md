@@ -4,6 +4,8 @@
 | Dosya | Kaynak |
 | --- | --- |
 | `public/images/harita/d400-*.jpg` | Fubay LinkedIn paylaşımı — D-400 Serik–Alanya LiDAR çalışması |
+| `public/images/harita/enerji-hatti-lidar-3d.jpg` | Fubay Instagram paylaşımı (DTci2YIAIji) — enerji hattı LiDAR nokta bulutu, 1920 px kapak |
+| `public/images/harita/ig-gerze-iha.jpg` | Fubay Instagram paylaşımı (DHONjFeqxAN) — Sinop/Gerze halihazır uçuşu |
 | `public/images/harita/ig-*.jpg` | Fubay Instagram (@fubayharita) paylaşımlarının kapak görselleri (640px) |
 | `public/images/harita/ortofoto-d100.webp` | Fubay çalışması — D-100 / Atatürk Caddesi kavşağı ortofoto + halihazır harita (firmanın verdiği dosya, sıkıştırılmadan) |
 | `public/brand/og-image.jpg` | Paylaşım önizleme görseli (1200×630, logodan üretildi) |

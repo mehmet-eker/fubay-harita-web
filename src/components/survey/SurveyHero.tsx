@@ -18,7 +18,7 @@ export default function SurveyHero() {
       <div className="absolute inset-0 bg-grid opacity-70" />
 
       {/* Canlı nokta bulutu — LiDAR süpürmesiyle
-          GÖRSEL: Gerçek bir LiDAR nokta bulutu videosu (ör. Nevşehir uçuşu) buraya konabilir */}
+          GÖRSEL: Gerçek bir LiDAR nokta bulutu videosu buraya konabilir */}
       <motion.div
         style={isTouch ? undefined : { y }}
         className="absolute inset-0 top-[72px] md:top-20 md:[mask-image:linear-gradient(to_right,transparent_8%,black_42%)]"

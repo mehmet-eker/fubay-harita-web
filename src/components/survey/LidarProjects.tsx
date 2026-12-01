@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { company, fieldPhotos, lidarProjects } from '../../data/content'
-import PointCloud from './PointCloud'
 
 const ease = [0.16, 1, 0.3, 1] as const
 
@@ -24,8 +23,7 @@ function ProjectCard({ p, i }: { p: (typeof lidarProjects)[number]; i: number })
             className="h-full w-full object-cover"
           />
         ) : (
-          // Fotoğraf yoksa projenin çıktısını (nokta bulutu) canlı göster
-          <PointCloud variant="scene" count={18000} zoom={0.5} offsetY={0.06} className="cursor-crosshair" />
+          <div className="h-full w-full bg-grid" />
         )}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
         <span className="absolute left-4 top-4 bg-accent px-2 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ink">{p.place}</span>
@@ -44,7 +42,7 @@ function ProjectCard({ p, i }: { p: (typeof lidarProjects)[number]; i: number })
   )
 }
 
-/** Gerçek saha işleri ve fotoğrafları (kaynak: şirketin LinkedIn paylaşımları). */
+/** Gerçek saha işleri ve fotoğrafları (kaynak: şirketin LinkedIn ve Instagram paylaşımları). */
 export default function LidarProjects() {
   return (
     <section className="relative border-t border-line py-24 md:py-32">
