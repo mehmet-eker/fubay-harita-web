@@ -38,6 +38,11 @@ npx.cmd wrangler deploy
 - Önceki sürüme dönmek için: `npx.cmd wrangler rollback`
 - Özel alan adı: `fubaymuhendislik.com` ve `www.fubaymuhendislik.com`, Cloudflare Dashboard → Workers & Pages → fubay-harita-web → Domains altında bağlı.
 
+## Arama motorları (SEO)
+- `npm run build` sonunda `scripts/seo.mjs` çalışır: `dist/harita.html` ve `dist/insaat.html` (her sayfanın kendi başlığı, açıklaması, canonical adresi ve JavaScript'siz okunabilen kısa metni) ile `dist/sitemap.xml` üretilir. Sayfa başlığı/açıklaması değişirse bu dosyayı ve `src/App.tsx` içindeki `titles` listesini güncelleyin.
+- `public/robots.txt` site haritasını gösterir; firma bilgileri `index.html` içinde schema.org (JSON-LD) olarak durur.
+- Google Search Console'da `fubaymuhendislik.com` alan adı mülkü doğrulanmış olmalı ve `sitemap.xml` gönderilmiş olmalı.
+
 ## İçerik ve görseller
 - **Fotoğraf kaynakları:** `IMAGE-CREDITS.md` — firmanın kendi fotoğrafları (LinkedIn, Instagram, ortofoto) ve Unsplash'ten alınan temsili fotoğraflar. Kendi saha fotoğraflarınız olunca aynı dosya adıyla değiştirin.
 - **Logo:** `src/components/ui/BrandLogo.tsx` (SVG); orijinal dosya `public/brand/fubay-logo-full.jpg`.
