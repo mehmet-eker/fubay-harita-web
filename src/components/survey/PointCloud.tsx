@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { buildScene, PALETTE_SIZE, scenePalette } from '../../lib/pointcloud'
-import { isTouch } from '../../lib/device'
+import { canvasDpr, isSafari, isTouch } from '../../lib/device'
 
 /** Basit yumuşak arazi (küçük kartlar için) */
 function buildTerrain(n: number) {
@@ -102,7 +102,7 @@ export default function PointCloud({ className = '', count = 9000, zoom = 0.62, 
     let img: ImageData | null = null
     let buf = new Uint32Array(0)
     const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5)
+      dpr = canvasDpr()
       const nW = Math.max(1, Math.round(canvas.clientWidth * dpr))
       const nH = Math.max(1, Math.round(canvas.clientHeight * dpr))
       if (img && nW === W && Math.abs(nH - H) < 2) return // değişmediyse tamponu yeniden kurma
@@ -181,12 +181,13 @@ export default function PointCloud({ className = '', count = 9000, zoom = 0.62, 
       ctx.putImageData(img, 0, 0)
     }
 
-    // Telefonda 30 fps çiz (kaydırma sırasında da döner) — ana iş parçacığı kaydırmaya yetişsin
+    // Telefonda ve Safari'de 30 fps çiz (kaydırma sırasında da döner) — ana iş parçacığı kaydırmaya yetişsin
     let odd = false
-    const step = isTouch ? 2 : 1
+    const halfRate = isTouch || isSafari
+    const step = halfRate ? 2 : 1
     const loop = () => {
       if (visible) raf = requestAnimationFrame(loop)
-      if (isTouch) {
+      if (halfRate) {
         odd = !odd
         if (odd) return
       }

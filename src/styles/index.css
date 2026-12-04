@@ -264,3 +264,14 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce) {
   .anim-road-dash, .anim-scan-y, .anim-blink, .anim-marquee { animation: none; }
 }
+
+/* Safari: buzlu cam (backdrop-filter) ve hareketli öğelerdeki SVG gölgeleri her karede yeniden
+   hesaplanıyor ve kaydırmayı takıltıyor. Safari'de bulanıklık yerine daha opak düz zemin kullan. */
+html.safari [class*='backdrop-blur'] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background-color: color-mix(in srgb, var(--color-ink) 94%, transparent) !important;
+}
+html.safari svg[class*='drop-shadow'] {
+  filter: none !important;
+}

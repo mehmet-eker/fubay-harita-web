@@ -2,6 +2,7 @@ import { motion, useInView, useScroll, useTransform } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import { terrainModes } from '../../data/content'
 import { buildGrids, drawTerrain, N } from './terrainRender'
+import { canvasDpr } from '../../lib/device'
 
 type Mode = (typeof terrainModes)[number]['id']
 
@@ -51,7 +52,7 @@ function TerrainCanvas({ mode, tilt }: { mode: Mode; tilt: number }) {
     }
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
+      const dpr = canvasDpr()
       if (w && canvas.clientWidth === w && Math.abs(canvas.clientHeight - h) < 2) return
       w = canvas.clientWidth
       h = canvas.clientHeight

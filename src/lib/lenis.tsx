@@ -1,4 +1,5 @@
 import Lenis from 'lenis'
+import { isSafari } from './device'
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 
 const LenisContext = createContext<Lenis | null>(null)
@@ -12,6 +13,9 @@ export function LenisProvider({ children }: { children: ReactNode }) {
     // Dokunmatik cihazlarda (telefon/tablet) tarayıcının kendi kaydırması zaten akıcı;
     // Lenis orada programatik/native kaydırmayla çakışabildiği için sadece masaüstünde aç.
     if (window.matchMedia('(pointer: coarse)').matches) return
+    // Safari'de Mac trackpad'in kendi kaydırması zaten yumuşak; Lenis üstüne bindiğinde
+    // her kareyi JS'e bağlayıp ağır sayfalarda takılmaya yol açıyor → Safari'de native kaydırma.
+    if (isSafari) return
 
     // lerp: her karede hedefe %10 yaklaş — sabit süreli easing'e göre daha akıcı ve tepkili
     const instance = new Lenis({ lerp: 0.1, wheelMultiplier: 1, smoothWheel: true })
